@@ -51,7 +51,10 @@
 		var all_instances = instance_number(all);
 		for(var i = 0; i < all_instances; ++i) {
 			var curr_object = instance_id_get(i);
-			if(instance_exists(curr_object)) {
+			if(!instance_exists(curr_object) || ds_list_find_index(obj_level.instance_list,curr_object) != -1) 
+				continue;
+			else
+			{
 				with(curr_object) {
 					// if the instance isn't on screen, why do anything with it?
 					if(!instance_origin_on_screen(32,32,x,y) || object_index == obj_player) i++
@@ -85,57 +88,60 @@
 		
 		draw_set_alpha(1);
 		draw_set_colour(c_white)
-		tiles_detected_length = array_length(tiles_detected);
+		if(global.debug_collision)
+		{
+			tiles_detected_length = array_length(tiles_detected);
 		
-		for(var i = 0; i < tiles_detected_length; ++i) {
-			// Draws the tiles
-			var tilelayer, tileset, tile, _x, _y;
-			_x = floor(tiles_detected[i][0]*16);
-			_y = floor(tiles_detected[i][1]*16);
-			for(var j = 0; j < array_length(global.col_tile); ++j) {
-				tilelayer = layer_tilemap_get_id(global.col_tile[j]);  //Get tilelayer for the tileset
-				tileset = tilemap_get_tileset(tilelayer);           //Get the used tileset
-				tile = tilemap_get_at_pixel(tilelayer, _x, _y);     //Get current tile
+			for(var i = 0; i < tiles_detected_length; ++i) {
+				// Draws the tiles
+				var tilelayer, tileset, tile, _x, _y;
+				_x = floor(tiles_detected[i][0]*16);
+				_y = floor(tiles_detected[i][1]*16);
+				for(var j = 0; j < array_length(global.col_tile); ++j) {
+					tilelayer = layer_tilemap_get_id(global.col_tile[j]);  //Get tilelayer for the tileset
+					tileset = tilemap_get_tileset(tilelayer);           //Get the used tileset
+					tile = tilemap_get_at_pixel(tilelayer, _x, _y);     //Get current tile
 
-				if(_x > cx+global.window_width && _x < cx && _y > cy+global.window_width && _y < cy) i++;
+					if(_x > cx+global.window_width && _x < cx && _y > cy+global.window_width && _y < cy) i++;
             
-				draw_set_alpha(0.5);
-				// set the color of the collision tile
-				switch(global.col_tile[j]) {
-					case "CollisionA":
-						draw_set_colour(c_red);
-						break;
-					case "CollisionB":
-						draw_set_colour(c_blue);
-						break;
-					case "CollisionSemi":
-						draw_set_colour(c_yellow);
-						draw_set_alpha(0.25);
-						break;
-					default:
-						draw_set_colour(c_white)
-						break;
+					draw_set_alpha(0.5);
+					// set the color of the collision tile
+					switch(global.col_tile[j]) {
+						case "CollisionA":
+							draw_set_colour(c_red);
+							break;
+						case "CollisionB":
+							draw_set_colour(c_blue);
+							break;
+						case "CollisionSemi":
+							draw_set_colour(c_yellow);
+							draw_set_alpha(0.25);
+							break;
+						default:
+							draw_set_colour(c_white)
+							break;
+					}
+				
+					var tile_info = tileset_get_info(tileset)
+					var tile_index = tile_get_index(tile)
+					if(tile_index < tile_info.tile_count)
+					draw_tile(tileset, tile, 0, _x, _y);
+					draw_set_colour(c_white)
+				
+					// Uncomment for full tile detection testing
+					//draw_set_alpha(0.065);
+					//draw_rectangle_colour(_x,_y,_x+16,_y+16,#FF0000,#AAAA00,#00AAAA,#0000FF,false);
+
+					//draw_set_alpha(0.035);
+					//draw_rectangle_colour(_x,_y,_x+16,_y+16,#0000FF,#00AAAA,#AAAA00,#FF0000,true);
+
+					draw_set_alpha(1);
 				}
-				
-				var tile_info = tileset_get_info(tileset)
-				var tile_index = tile_get_index(tile)
-				if(tile_index < tile_info.tile_count)
-				draw_tile(tileset, tile, 0, _x, _y);
-				draw_set_colour(c_white)
-				
-				// Uncomment for full tile detection testing
-				//draw_set_alpha(0.065);
-				//draw_rectangle_colour(_x,_y,_x+16,_y+16,#FF0000,#AAAA00,#00AAAA,#0000FF,false);
-
-				//draw_set_alpha(0.035);
-				//draw_rectangle_colour(_x,_y,_x+16,_y+16,#0000FF,#00AAAA,#AAAA00,#FF0000,true);
-
-				draw_set_alpha(1);
 			}
+			// Resets the tiles for the next frame
+			tiles_detected = [];
+			tiles_detected_length = 0;
 		}
-		// Resets the tiles for the next frame
-		tiles_detected = [];
-		tiles_detected_length = 0;
 	}
 	
 			

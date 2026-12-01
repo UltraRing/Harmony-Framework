@@ -77,6 +77,7 @@ function game_init_global_variables()
 	global.water_running_effect = 0;		// 0 for the hydrocity effect, 1 for repeating splashes
 	global.no_skid_state = true;			// makes skidding work closer to the genesis games, instead of a seperate state
 	global.super_button = INPUT.C			// This defines which input will be used for super transformation
+	global.debug_collision = true			// For performance reasons, this option is here for collision debug
 	
 	global.draw_state_holder = 
 	{
