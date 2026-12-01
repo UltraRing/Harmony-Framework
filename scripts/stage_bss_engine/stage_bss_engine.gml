@@ -125,7 +125,7 @@ function bss_load_playfield()
 
 	//Is the playfield size below the minimum?
 	if (tm_w < BSS_MIN_SIZE || tm_h < BSS_MIN_SIZE)
-		show_debug_message("BSS Playfield: " + string(tm_w) + "x" + string(tm_h) + " is below the " + string(BSS_MIN_SIZE) + "x" + string(BSS_MIN_SIZE) + " minimum, padding with empty cells");
+		printf("BSS Playfield: " + string(tm_w) + "x" + string(tm_h) + " is below the " + string(BSS_MIN_SIZE) + "x" + string(BSS_MIN_SIZE) + " minimum, padding with empty cells");
 	
 	//Clamp playfield size
 	global.bss.w = max(tm_w, BSS_MIN_SIZE);
@@ -148,7 +148,7 @@ function bss_load_playfield()
 	layer_set_visible(lay, false);
 
 	if (spawns != 1)
-		show_debug_message("BSS Playfield: expected exactly 1 spawn tile, found " + string(spawns));
+		printf("BSS Playfield: expected exactly 1 spawn tile, found " + string(spawns));
 }
 
 // One-time setup at game start: the namespace and its static tables never change per stage

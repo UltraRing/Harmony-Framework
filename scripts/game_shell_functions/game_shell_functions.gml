@@ -24,7 +24,7 @@ function sh_room_goto(args)
         fade_to_room(room_, 5);
     }
 	
-	show_debug_message(room_)
+	printf(room_)
 }
 
 function meta_room_goto()
