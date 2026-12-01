@@ -268,10 +268,16 @@
 	//Disable not in debug mode
 	if(!debug || !instance_exists(obj_player)) exit;
 	
-	draw_set_alpha(0.75);
+	var left_select = math_wrap(object_select-1,0,object_list_length-1)
+	var sprite_left = object_get_sprite(object_list[left_select]);
+	draw_sprite_ext(sprite_left, 0, cursor_x + cx-24, cursor_y + cy-4,(object_list_metadata[left_select].image_xscale * object_flip[0])/2,(object_list_metadata[left_select].image_yscale * object_flip[1])/2,0,c_white,0.75*(clamp((selection_timer)/100,0.0,1.0)));
+	
 	var sprite = object_get_sprite(object_list[object_select]);
-	draw_sprite(sprite, 0, cursor_x + cx, cursor_y + cy);
-	draw_set_alpha(1);
+	draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,object_list_metadata[object_select].image_xscale * object_flip[0],object_list_metadata[object_select].image_yscale * object_flip[1],0,c_white,0.75);
+	
+	var right_select = math_wrap(object_select+1,0,object_list_length-1)
+	var sprite_right = object_get_sprite(object_list[right_select]);
+	draw_sprite_ext(sprite_right, 0, cursor_x + cx+24, cursor_y + cy-4,(object_list_metadata[right_select].image_xscale * object_flip[0])/2,(object_list_metadata[right_select].image_yscale * object_flip[1])/2,0,c_white,0.75*(clamp((selection_timer)/100,0.0,1.0)));
 	
 	// Make the HUD follow the camera
 	draw_set_follow_camera();

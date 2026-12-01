@@ -60,8 +60,8 @@ function dev_menu_add_option_flag(name, variable)
 
 /// @self								obj_dev_menu
 /// @description						Function used for showing dev messages in-game
-/// @param {Real} variable			Variable data
-/// @param {Real} dev_id			Specific row to change(-1 for automatic | Max 31)
+/// @param {Real} variable				Variable data
+/// @param {Real} dev_id				Specific row to change(-1 for automatic | Max 31)
 function printd(variable, dev_id = -1) {
 	if(dev_id == -1) { 
 		array_push(obj_dev.dev_messages, string(variable));

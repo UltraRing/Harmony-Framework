@@ -1,14 +1,18 @@
 /// @description Values
-	//Object values:
+	
+	//Object list values:
 	object_list = [obj_ring, obj_monitor, obj_spring_vertical, obj_spring_horizontal, obj_spring_diagonal, obj_spikes_vertical, obj_spikes_horizontal, obj_checkpoint, obj_battery_ring, obj_solid_object, obj_signpost, obj_capsule, obj_animal, obj_player];
 	object_list_length = array_length(object_list);
 	object_list_length_start = object_list_length;
+	selection_timer = 0;
 	object_list_metadata = []
 	for(var i = 0; i < object_list_length; ++i) {
-		object_list_metadata[i] = {};
+		object_list_metadata[i] = {image_xscale : 1, image_yscale : 1};
 	}
 	object_select = 0;
 	debug = false;
+	// which direction the object is oriented before being placed
+	object_flip = [1,1];
 	show_collision = false;
 	show_hitbox = false;
 	show_player = false;
@@ -23,7 +27,11 @@
 	cursor_x = WINDOW_WIDTH / 2;
 	cursor_y = WINDOW_HEIGHT / 2;
 	debug_use_analog = true;
-	room_exclusion = [rm_init, rm_splash, rm_title_screen, rm_main_menu, rm_stage_select]
+	
+	// objects required for the dev menu to show up
+	required_objects = [obj_player, obj_level];
+	in_excluded_room = false;
+	
 	
 	depth = -1000;
 

@@ -377,12 +377,12 @@
 				response = script_execute(asset_get_index(script_get_name(script)), args);
 			} catch (_exception) {
 				response = "-- ERROR: see debug output for details --";
-				show_debug_message("---- ERROR executing rt-shell command [" + args[0] + "] ----");
-				show_debug_message(_exception.message);
-				show_debug_message(_exception.longMessage);
-				show_debug_message(_exception.script);
-				show_debug_message(_exception.stacktrace);
-				show_debug_message("----------------------------");
+				printf("---- ERROR executing rt-shell command [" + args[0] + "] ----");
+				printf(_exception.message);
+				printf(_exception.longMessage);
+				printf(_exception.script);
+				printf(_exception.stacktrace);
+				printf("----------------------------");
 			}
 			if (!deferred) {
 				array_push(history, consoleString);

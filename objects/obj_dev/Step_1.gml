@@ -9,7 +9,7 @@
 	//Destroy just in case
 	if(!global.dev_mode) 
 		instance_destroy();
-	
+	selection_timer = max(selection_timer-1, 0);
 	//Go to level select
 	if(keyboard_check_pressed(ord("M")) && !obj_shell.isOpen)
 	{
@@ -255,6 +255,9 @@
 		//Move cursor
 		cursor_x = min(mouse_x,mouse_clicked_pos_x) - cx;
 		cursor_y = min(mouse_y,mouse_clicked_pos_y) - cy;
+		
+		if(keyboard_check_pressed(ord("X"))) object_flip[0] *= -1;
+		if(keyboard_check_pressed(ord("Y"))) object_flip[1] *= -1;
 	}
 	else {
 		//Move cursor
@@ -263,8 +266,14 @@
 	}
 	
 	//The scroll!
-	if(mouse_wheel_up()) object_select += 1;
-	if(mouse_wheel_down()) object_select -= 1;
+	if(mouse_wheel_up()) { 
+		object_select += 1;
+		selection_timer = 100;
+	}
+	if(mouse_wheel_down()) {
+		object_select -= 1;
+		selection_timer = 100;
+	}
 	
 	//Repeat
 	if(object_select < 0) object_select = array_length(object_list) - 1;
@@ -274,11 +283,18 @@
 	if((mouse_check_button_pressed(mb_left) && !keyboard_check(vk_lshift)) || (mouse_check_button_released(mb_left) && keyboard_check(vk_lshift)))
 	{
 		var spawn_vars = object_list_metadata[object_select]
-		if(abs(temp_x_scale) > 0)
-		spawn_vars.image_xscale = temp_x_scale;
-		if(abs(temp_y_scale) > 0)
-		spawn_vars.image_yscale = temp_y_scale;
+		
+		// Scaling code, re-enable if you dare...
+		//if(abs(temp_x_scale) > 0.01)
+		//spawn_vars.image_xscale = temp_x_scale;
+		//if(abs(temp_y_scale) > 0.01)
+		//spawn_vars.image_yscale = temp_y_scale;
+		
+		
+		
 		var obj = instance_create_layer(cursor_x + cx, cursor_y + cy, "Objects", object_list[object_select],spawn_vars);
+		obj.image_xscale *= object_flip[0];
+		obj.image_yscale *= object_flip[1];
 		if(object_list[object_select] == obj_capsule)
 		{
 			obj_level.act_transition = false;	

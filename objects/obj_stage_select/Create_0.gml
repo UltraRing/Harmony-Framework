@@ -5,8 +5,8 @@
 	sound_arr = ds_map_keys_to_array(global.music_map);
 	input_disable = false;
 	
-	show_debug_message("key for map 0");
-	show_debug_message(sound_arr[0]);
+	printf("key for map 0");
+	printf(sound_arr[0]);
 	
 	//Zone list array
 	//Example: ["YOUR ZONE", rm_your_zone1, rm_your_zone2, rm_your_zone3] and so on... for as many acts as you want

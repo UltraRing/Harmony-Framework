@@ -26,7 +26,7 @@ function game_calculate_heights(array){
 		if (ds_map_exists(global.tile_top, sprite)){
 			continue;
 		}
-		show_debug_message(sprite)
+		printf(sprite)
 		// Get the tile count
 		var tileW = floor(sprite_get_width(sprite) / 16);
 		var tileH = floor(sprite_get_height(sprite) / 16);
@@ -44,7 +44,7 @@ function game_calculate_heights(array){
 			_game_calculate_height(sprite, i, tileW);
 		}
 	
-		show_debug_message("Collision index {1} height map baking took: {0} ms", current_time - oldTime, sprite);
+		printf("Collision index {1} height map baking took: {0} ms", current_time - oldTime, sprite);
 	}
 	// Restore it
 	mask_index = oldMask;
