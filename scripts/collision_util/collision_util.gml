@@ -184,8 +184,6 @@ function _tile_get_height2(xpos, ypos, l = "CollisionMain", flip = false)
 	
 	var cellX = floor(xpos / 16);
 	var cellY = floor(ypos / 16);
-	if(instance_exists(obj_dev))
-	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY])
 	
 	// Get the height from active tile ID
 	var tile_id = tilemap_get(layer_id, cellX, cellY);
@@ -196,6 +194,8 @@ function _tile_get_height2(xpos, ypos, l = "CollisionMain", flip = false)
 	if(flip)
 		height = -height;
 	
+	if(instance_exists(obj_dev) && height != 0)
+	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 	// Return the correct distance
 	if(height > 0)
 	{
@@ -229,8 +229,6 @@ function _tile_get_height(xpos, ypos, l = "CollisionMain", flip = false)
 	// Get cell's position
 	var cellX = floor(xpos / 16);
 	var cellY = floor(ypos / 16);
-	if(instance_exists(obj_dev))
-	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY])
 	
 	// Get the height from active tile ID
 	var tile_id = tilemap_get(layer_id, cellX, cellY);
@@ -248,11 +246,14 @@ function _tile_get_height(xpos, ypos, l = "CollisionMain", flip = false)
 		a = -a;
 	}
 	
+	
 	// Return the correct distance
 	if(height > 0)
 	{
 		if(height != 16)
 		{
+			if(instance_exists(obj_dev))
+			if(obj_dev.show_hitbox && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 			return 15 - (height + (ypos & 15));	
 		}
 		else
@@ -286,8 +287,6 @@ function _tile_get_width2(xpos, ypos, l = "CollisionMain", flip = false)
 	// Get cell's position
 	var cellX = floor(xpos / 16);
 	var cellY = floor(ypos / 16);
-	if(instance_exists(obj_dev))
-	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY])
 	
 	// Get the height from active tile ID
 	var tile_id = tilemap_get(layer_id, cellX, cellY);
@@ -301,6 +300,8 @@ function _tile_get_width2(xpos, ypos, l = "CollisionMain", flip = false)
 	if(flip)
 		height = -height;
 
+	if(instance_exists(obj_dev) && height != 0)
+	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 	// Return the correct distance
 	if(height > 0)
 	{
@@ -334,8 +335,6 @@ function _tile_get_width(xpos, ypos, l = "CollisionMain", flip = false)
 	// Get cell's position
 	var cellX = floor(xpos / 16);
 	var cellY = floor(ypos / 16);
-	if(instance_exists(obj_dev))
-	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY])
 	
 	// Get the height from active tile ID
 	var tile_id = tilemap_get(layer_id, cellX, cellY);
@@ -358,6 +357,8 @@ function _tile_get_width(xpos, ypos, l = "CollisionMain", flip = false)
 	{
 		if(height != 16)
 		{
+			if(instance_exists(obj_dev))
+			if(obj_dev.show_hitbox && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 			return 15 - (height + (xpos & 15));	
 		}
 		else

@@ -92,52 +92,45 @@
 		{
 			tiles_detected_length = array_length(tiles_detected);
 		
-			for(var i = 0; i < tiles_detected_length; ++i) {
-				// Draws the tiles
-				var tilelayer, tileset, tile, _x, _y;
-				_x = floor(tiles_detected[i][0]*16);
-				_y = floor(tiles_detected[i][1]*16);
-				for(var j = 0; j < array_length(global.col_tile); ++j) {
-					tilelayer = layer_tilemap_get_id(global.col_tile[j]);  //Get tilelayer for the tileset
-					tileset = tilemap_get_tileset(tilelayer);           //Get the used tileset
-					tile = tilemap_get_at_pixel(tilelayer, _x, _y);     //Get current tile
+			for(var i = 0; i < tiles_detected_length; ++i) 
+			{
+			// Draws the tiles
+			var tilelayer, tileset, tile, _x, _y;
+			_x = floor(tiles_detected[i][0]*16);
+			_y = floor(tiles_detected[i][1]*16);
+			if(_x > cx+global.window_width && _x < cx && _y > cy+global.window_width && _y < cy) i++;
+				tilelayer = tiles_detected[i][3];  //Get tilelayer for the tileset
+				tileset = tilemap_get_tileset(tilelayer);           //Get the used tileset
+				tile = tilemap_get_at_pixel(tilelayer, _x, _y);     //Get current tile
 
-					if(_x > cx+global.window_width && _x < cx && _y > cy+global.window_width && _y < cy) i++;
-            
-					draw_set_alpha(0.5);
-					// set the color of the collision tile
-					switch(global.col_tile[j]) {
-						case "CollisionA":
-							draw_set_colour(c_red);
-							break;
-						case "CollisionB":
-							draw_set_colour(c_blue);
-							break;
-						case "CollisionSemi":
-							draw_set_colour(c_yellow);
-							draw_set_alpha(0.25);
-							break;
-						default:
-							draw_set_colour(c_white)
-							break;
-					}
-				
-					var tile_info = tileset_get_info(tileset)
-					var tile_index = tile_get_index(tile)
-					if(tile_index < tile_info.tile_count)
-					draw_tile(tileset, tile, 0, _x, _y);
-					draw_set_colour(c_white)
-				
-					// Uncomment for full tile detection testing
-					//draw_set_alpha(0.065);
-					//draw_rectangle_colour(_x,_y,_x+16,_y+16,#FF0000,#AAAA00,#00AAAA,#0000FF,false);
-
-					//draw_set_alpha(0.035);
-					//draw_rectangle_colour(_x,_y,_x+16,_y+16,#0000FF,#00AAAA,#AAAA00,#FF0000,true);
-
-					draw_set_alpha(1);
+				draw_set_alpha(1);
+				// set the color of the collision tile
+				switch(tiles_detected[i][2]) 
+				{
+					case "CollisionA":
+						draw_set_colour(c_red);
+						break;
+					case "CollisionB":
+						draw_set_colour(c_blue);
+						break;
+					case "CollisionSemi":
+						draw_set_colour(c_yellow);
+						draw_set_alpha(0.75);
+						break;
+					default:
+						draw_set_colour(c_white)
+						break;
 				}
+			
+				var tile_info = tileset_get_info(tileset)
+				var tile_index = tile_get_index(tile)
+				if(tile_index < tile_info.tile_count)
+					draw_tile(tileset, tile, 0, _x, _y);
+						
+				draw_set_colour(c_white)
+				draw_set_alpha(1);
 			}
+			
 			// Resets the tiles for the next frame
 			tiles_detected = [];
 			tiles_detected_length = 0;
@@ -188,8 +181,8 @@
             draw_set_color(c_white);
             
 			// Draw Points
-            draw_col_point_wall(-wall_h, -wall_w-1)
-            draw_col_point_wall(-wall_h, wall_w)
+            draw_col_point_wall(-wall_h+1, -wall_w-1)
+            draw_col_point_wall(-wall_h+1, wall_w)
 			if(y_speed >= 0 || ground) {
 	            draw_col_point(-hitbox_w+1, hitbox_h);
 	            draw_col_point(hitbox_w, hitbox_h);
@@ -304,7 +297,7 @@
 	draw_set_font(global.font_small);
 	var obj_ind = object_list[object_select];
 	var metadata_text = (object_select >= object_list_length_start ? " (METADATA)" : "");
-	var attribute_text = ds_map_exists(attribute_mod,obj_ind) ? " " + string(math_wrap(attribute_select,0,array_length(attribute_mod[? obj_ind].table)-1)) : "";
+	var attribute_text = ds_map_exists(attribute_mod,obj_ind) ? " " + string(attribute_select) : "";
 	draw_text(cursor_x + cx, cursor_y - 32 + cy, string_upper(object_get_name(obj_ind)+metadata_text+attribute_text));
 		
 	//if(mouse_check_button(mb_left) && keyboard_check(vk_lshift))

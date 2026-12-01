@@ -52,6 +52,10 @@
 	instance_selected = noone;
 	
 	// The list of tiles being detected;
+	// 0 - X
+	// 1 - Y
+	// 2 - LAYER
+	// 3 - TILEMAP ID
 	tiles_detected = [];
 	
 	// How many there are

@@ -241,6 +241,13 @@
 	cx = camera_get_view_x(c);
 	cy = camera_get_view_y(c);
 	
+	var curr_table = noone;
+	var obj_ind = object_list[object_select];
+	if(ds_map_exists(attribute_mod,obj_ind))
+	{
+		curr_table = attribute_mod[? obj_ind].table;
+	}
+	
 	// Set variables for scale
 	var temp_x_scale = 0;
 	var temp_y_scale = 0;
@@ -251,7 +258,6 @@
 		cursor_x = mouse_x - cx;
 		cursor_y = mouse_y - cy;
 	var check_shift = keyboard_check(vk_lshift);
-	var check_ctrl = keyboard_check(vk_lcontrol);
 	var mouse_wheel_v = mouse_wheel_down()-mouse_wheel_up();
 	if(check_shift) 
 	{
@@ -260,21 +266,17 @@
 		if(keyboard_check_pressed(ord("Y"))) object_flip[1] *= -1;
 		
 		// Change attributes of object
-		if(check_ctrl)
-		{
-			if(mouse_wheel_v != 0)
-			{
-				attribute_select -= mouse_wheel_v;
-			}
-		}
+		if(mouse_wheel_v != 0 && curr_table != noone)
+			attribute_select = math_wrap(attribute_select-mouse_wheel_v,0,array_length(curr_table)-1);
 	}
-	
-	//The scroll!
-	if(mouse_wheel_v != 0 && !check_ctrl)
-	{
-		object_select -= mouse_wheel_v;
-		selection_fade_timer = 100;
-		attribute_select = 0;
+	else {
+		//The scroll!
+		if(mouse_wheel_v != 0)
+		{
+			object_select -= mouse_wheel_v;
+			selection_fade_timer = 100;
+			attribute_select = 0;
+		}
 	}
 	
 	//Repeat
@@ -295,11 +297,9 @@
 		//spawn_vars.image_yscale = temp_y_scale;
 		
 		
-		var obj_ind = object_list[object_select];
 		if(ds_map_exists(attribute_mod,obj_ind))
 		{
-			var attribute_table = attribute_mod[? obj_ind].table;
-			spawn_vars[$ attribute_mod[? obj_ind].attribute] = attribute_table[math_wrap(attribute_select,0,array_length(attribute_table)-1)]
+			spawn_vars[$ attribute_mod[? obj_ind].attribute] = curr_table[math_wrap(attribute_select,0,array_length(curr_table)-1)]
 		}
 		var obj = instance_create_layer(cursor_x + cx, cursor_y + cy, "Objects", obj_ind,spawn_vars);
 		obj.image_xscale *= object_flip[0];
