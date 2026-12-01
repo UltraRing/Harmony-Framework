@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.4151248,
+  "duration":1.4317234,
   "exportDir":"",
   "name":"sfx_release",
   "parent":{
