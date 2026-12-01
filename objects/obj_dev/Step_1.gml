@@ -9,7 +9,7 @@
 	//Destroy just in case
 	if(!global.dev_mode) 
 		instance_destroy();
-	selection_timer = max(selection_timer-1, 0);
+	selection_fade_timer = max(selection_fade_timer-1, 0);
 	//Go to level select
 	if(keyboard_check_pressed(ord("M")) && !obj_shell.isOpen)
 	{
@@ -223,15 +223,15 @@
 					curr_submenu.selected_instance_length = variable_instance_names_count(instance_selected)
 				}
 	}
-		// If the object menu is enabled, update the variables within the menu
-		if(curr_submenu.enabled) {
-			if(instance_exists(instance_selected)) {
-				for(var i = 0; i < curr_submenu.selected_instance_length; ++i) {
-					curr_submenu.selected_instance_var[$ curr_submenu.instance_keys[i]] = variable_instance_get(instance_selected,curr_submenu.instance_keys[i])
-				}
+	// If the object menu is enabled, update the variables within the menu
+	if(curr_submenu.enabled) {
+		if(instance_exists(instance_selected)) {
+			for(var i = 0; i < curr_submenu.selected_instance_length; ++i) {
+				curr_submenu.selected_instance_var[$ curr_submenu.instance_keys[i]] = variable_instance_get(instance_selected,curr_submenu.instance_keys[i])
 			}
-			else curr_submenu.enabled = false;
 		}
+		else curr_submenu.enabled = false;
+	}
 	
 	//Disable not in debug mode
 	if(!debug) exit;
@@ -248,31 +248,33 @@
 		mouse_clicked_pos_x = mouse_x
 		mouse_clicked_pos_y = mouse_y
 	}
-	if(keyboard_check(vk_lshift)) {
-		// Change scale
-		temp_x_scale = abs(mouse_clicked_pos_x - mouse_x)
-		temp_y_scale = abs(mouse_clicked_pos_y - mouse_y)
-		//Move cursor
-		cursor_x = min(mouse_x,mouse_clicked_pos_x) - cx;
-		cursor_y = min(mouse_y,mouse_clicked_pos_y) - cy;
-		
-		if(keyboard_check_pressed(ord("X"))) object_flip[0] *= -1;
-		if(keyboard_check_pressed(ord("Y"))) object_flip[1] *= -1;
-	}
-	else {
-		//Move cursor
 		cursor_x = mouse_x - cx;
 		cursor_y = mouse_y - cy;
+	var check_shift = keyboard_check(vk_lshift);
+	var check_ctrl = keyboard_check(vk_lcontrol);
+	var mouse_wheel_v = mouse_wheel_down()-mouse_wheel_up();
+	if(check_shift) 
+	{
+		// Change scale of object
+		if(keyboard_check_pressed(ord("X"))) object_flip[0] *= -1;
+		if(keyboard_check_pressed(ord("Y"))) object_flip[1] *= -1;
+		
+		// Change attributes of object
+		if(check_ctrl)
+		{
+			if(mouse_wheel_v != 0)
+			{
+				attribute_select -= mouse_wheel_v;
+			}
+		}
 	}
 	
 	//The scroll!
-	if(mouse_wheel_up()) { 
-		object_select += 1;
-		selection_timer = 100;
-	}
-	if(mouse_wheel_down()) {
-		object_select -= 1;
-		selection_timer = 100;
+	if(mouse_wheel_v != 0 && !check_ctrl)
+	{
+		object_select -= mouse_wheel_v;
+		selection_fade_timer = 100;
+		attribute_select = 0;
 	}
 	
 	//Repeat
@@ -282,7 +284,9 @@
 	//Spawn the object
 	if((mouse_check_button_pressed(mb_left) && !keyboard_check(vk_lshift)) || (mouse_check_button_released(mb_left) && keyboard_check(vk_lshift)))
 	{
-		var spawn_vars = object_list_metadata[object_select]
+		// creates tangible clone of the metadata for us to modify
+		var obj_list_str = object_list_metadata[object_select]
+		var spawn_vars = variable_clone(obj_list_str,array_length(struct_get_names(obj_list_str)));
 		
 		// Scaling code, re-enable if you dare...
 		//if(abs(temp_x_scale) > 0.01)
@@ -291,11 +295,18 @@
 		//spawn_vars.image_yscale = temp_y_scale;
 		
 		
-		
-		var obj = instance_create_layer(cursor_x + cx, cursor_y + cy, "Objects", object_list[object_select],spawn_vars);
+		var obj_ind = object_list[object_select];
+		if(ds_map_exists(attribute_mod,obj_ind))
+		{
+			var attribute_table = attribute_mod[? obj_ind].table;
+			spawn_vars[$ attribute_mod[? obj_ind].attribute] = attribute_table[math_wrap(attribute_select,0,array_length(attribute_table)-1)]
+		}
+		var obj = instance_create_layer(cursor_x + cx, cursor_y + cy, "Objects", obj_ind,spawn_vars);
 		obj.image_xscale *= object_flip[0];
 		obj.image_yscale *= object_flip[1];
-		if(object_list[object_select] == obj_capsule)
+		// set the variant of the object to that defined in attribute_mod
+		
+		if(obj_ind == obj_capsule)
 		{
 			obj_level.act_transition = false;	
 		}
@@ -308,6 +319,8 @@
 
 		if(mouse_overlap && (mouse_check_button_pressed(mb_right)))
 		{
+			// in case it's the player we overlap
+			if(mouse_overlap.object_index != obj_player)
 			instance_destroy(mouse_overlap);
 		}
 	}

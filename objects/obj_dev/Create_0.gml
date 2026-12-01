@@ -4,12 +4,22 @@
 	object_list = [obj_ring, obj_monitor, obj_spring_vertical, obj_spring_horizontal, obj_spring_diagonal, obj_spikes_vertical, obj_spikes_horizontal, obj_checkpoint, obj_battery_ring, obj_solid_object, obj_signpost, obj_capsule, obj_animal, obj_player];
 	object_list_length = array_length(object_list);
 	object_list_length_start = object_list_length;
-	selection_timer = 0;
+	selection_fade_timer = 0;
 	object_list_metadata = []
 	for(var i = 0; i < object_list_length; ++i) {
 		object_list_metadata[i] = {image_xscale : 1, image_yscale : 1};
 	}
+	// the index is the object that can be modified, attribute is the attribute to modify, and table is the attributes that can be modified within the entry
+	attribute_mod = ds_map_create();
+	attribute_mod[? obj_monitor] = {attribute : "monitor_type", table : [MONITOR.RINGS, MONITOR.SHIELD, MONITOR.BUBBLE_SHIELD, MONITOR.ELECTRIC_SHIELD, MONITOR.FIRE_SHIELD, MONITOR.SPEED_SHOES, MONITOR.INVINCIBLE, MONITOR.EXTRA_LIFE, MONITOR.EGGMAN, MONITOR.COMBINE_RING]};
+	attribute_mod[? obj_spring_diagonal] = {attribute : "spring_type", table : ["Yellow", "Red"]};
+	attribute_mod[? obj_spring_vertical] = {attribute : "spring_type", table : ["Yellow", "Red"]};
+	attribute_mod[? obj_spring_horizontal] = {attribute : "spring_type", table : ["Yellow", "Red"]};
+	
+	// The current selected object within debug mode
 	object_select = 0;
+	// The current attribute selected(if the attribute applies)
+	attribute_select = 0;
 	debug = false;
 	// which direction the object is oriented before being placed
 	object_flip = [1,1];
