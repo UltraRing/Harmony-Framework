@@ -182,14 +182,24 @@ function instance_act_semi_solid(o, hitbox_other = noone, this = id, this_hitbox
 /// @return {Bool}
 function instance_collide(o, hitbox_other = noone, this = id, this_hitbox = noone)
 {
-	// Make hitboxes
+	// Make our hitbox
 	var thisHitbox = _instance_evaluate_hitbox(this, this_hitbox);
+	
+	// Orientate our hitbox depending on scale
+	thisHitbox = _instance_orient_hitbox(this, thisHitbox);
+	
+	// Before we try setting up the other object, let's make sure it exists
+	if(!instance_exists(o))
+	{
+		return false;	
+	}
+	// Make other's hitboxes
 	var otherHitbox = _instance_evaluate_hitbox(o, hitbox_other);
 	
-	// Orientate hitboxes depending on scale
-	thisHitbox = _instance_orient_hitbox(this, thisHitbox);
+	// Orientate other's hitboxes depending on scale
 	otherHitbox = _instance_orient_hitbox(o, otherHitbox);
 	
+	// We can at the very least create a hitbox for our 
 	if(!instance_exists(this))
 	{
 		return false;	
@@ -677,7 +687,13 @@ function _instance_make_hitbox(inst)
 function _instance_evaluate_hitbox(this, hitbox)
 {
 	var newBox;
-	
+	if(this == noone)
+	{
+		newBox[BBOX.LEFT] = bbox_left-x
+		newBox[BBOX.RIGHT] = bbox_right-x;
+		newBox[BBOX.TOP] = bbox_top-y;
+		newBox[BBOX.BOTTOM] = bbox_bottom-y;
+	}
 	// Check if hitbox is a valid array
 	if(is_array(hitbox))
 	{

@@ -27,16 +27,18 @@
 		
 		draw_state_push();
 		var debug_menu_name = "PLAYER DEBUG MENU";
-		var is_objplayer = false
+		var is_objplayer = true
 		if(instance_exists(instance_selected))
 		{
 			if(instance_selected.object_index != obj_player)
 			{
-				is_objplayer = true
+				is_objplayer = false
 			}
+			if(!instance_exists(obj_player))
+				is_objplayer = false;
 		}
 		// If we're dealing with an object, set the debug menu name to the name of the object
-		if(is_objplayer)
+		if(!is_objplayer)
 			debug_menu_name = string_replace(string_upper(curr_submenu.name),"OBJ_","")
 		var text_offset_x = 4;
 		var text_offset_y = 4;
@@ -53,7 +55,7 @@
 			draw_text(gw-128+text_offset_x,16+text_offset_y,debug_menu_name)
 			draw_set_halign(fa_left)
 			
-		if(!is_objplayer)
+		if(is_objplayer)
 		{
 			// The state of the player
 			with(obj_player) {

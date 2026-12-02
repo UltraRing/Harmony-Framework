@@ -290,20 +290,17 @@
 		var obj_list_str = object_list_metadata[object_select]
 		var spawn_vars = variable_clone(obj_list_str,array_length(struct_get_names(obj_list_str)));
 		
-		// Scaling code, re-enable if you dare...
-		//if(abs(temp_x_scale) > 0.01)
-		//spawn_vars.image_xscale = temp_x_scale;
-		//if(abs(temp_y_scale) > 0.01)
-		//spawn_vars.image_yscale = temp_y_scale;
+		// Set flip of object
+		spawn_vars.image_xscale *= object_flip[0];
+		spawn_vars.image_yscale *= object_flip[1];
 		
-		
+		// Set attributes of object from attribute_mod
 		if(ds_map_exists(attribute_mod,obj_ind))
 		{
 			spawn_vars[$ attribute_mod[? obj_ind].attribute] = curr_table[math_wrap(attribute_select,0,array_length(curr_table)-1)]
 		}
 		var obj = instance_create_layer(cursor_x + cx, cursor_y + cy, "Objects", obj_ind,spawn_vars);
-		obj.image_xscale *= object_flip[0];
-		obj.image_yscale *= object_flip[1];
+		
 		// set the variant of the object to that defined in attribute_mod
 		
 		if(obj_ind == obj_capsule)

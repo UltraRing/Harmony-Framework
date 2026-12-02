@@ -6,6 +6,7 @@
 		//Trigger the window event
 		game_call_window_resize();
 		
+		if(!instance_exists(obj_pause))
 		global.process_objects = true;
 		instance_destroy();
 	}

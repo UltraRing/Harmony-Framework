@@ -23,3 +23,10 @@
 			}
 		}
 	}
+	if(debug) {
+		with(obj_player)
+		{
+			state = player_state_normal;
+			animation_play(animator,ANIM.STAND)
+		}
+	}

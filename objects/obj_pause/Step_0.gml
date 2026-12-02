@@ -1,8 +1,10 @@
 /// @description Script	
+	
+	if(instance_exists(obj_dev_menu))
+		exit;
 	timer++;
 	
 	animator_update(animator);
-	
 	switch(state)
 	{
 		case PAUSE_STATE.TRANSITION_IN:
