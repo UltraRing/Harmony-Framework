@@ -11,10 +11,34 @@
 	}
 	// the index is the object that can be modified, attribute is the attribute to modify, and table is the attributes that can be modified within the entry
 	attribute_mod = ds_map_create();
-	attribute_mod[? obj_monitor] = {attribute : "monitor_type", table : [MONITOR.RINGS, MONITOR.SHIELD, MONITOR.BUBBLE_SHIELD, MONITOR.ELECTRIC_SHIELD, MONITOR.FIRE_SHIELD, MONITOR.SPEED_SHOES, MONITOR.INVINCIBLE, MONITOR.EXTRA_LIFE, MONITOR.EGGMAN, MONITOR.COMBINE_RING]};
-	attribute_mod[? obj_spring_diagonal] = {attribute : "spring_type", table : ["Yellow", "Red"]};
-	attribute_mod[? obj_spring_vertical] = {attribute : "spring_type", table : ["Yellow", "Red"]};
-	attribute_mod[? obj_spring_horizontal] = {attribute : "spring_type", table : ["Yellow", "Red"]};
+	attribute_mod[? obj_monitor] = {
+		attribute : "monitor_type", 
+		table : [MONITOR.RINGS, MONITOR.SHIELD, MONITOR.BUBBLE_SHIELD, MONITOR.ELECTRIC_SHIELD, MONITOR.FIRE_SHIELD, MONITOR.SPEED_SHOES, MONITOR.INVINCIBLE, MONITOR.EXTRA_LIFE, MONITOR.EGGMAN, MONITOR.COMBINE_RING],
+		sprite : [spr_monitor_icon_10ring, spr_monitor_icon_shield,spr_monitor_icon_bubble_shield,spr_monitor_icon_electric_shield,spr_monitor_icon_fire_shield,spr_monitor_icon_shoes,spr_monitor_icon_inv,spr_monitor_static,spr_monitor_icon_eggman,spr_monitor_icon_combine_ring],
+		offset : [0, -4],
+		names : ["10RING", "SHIELD", "BUBBLE", "ELEC", "FIRE", "SHOES", "INV", "1-UP", "EGGMAN", "COMBINE"]
+		};
+	attribute_mod[? obj_spring_diagonal] = {
+		attribute : "spring_type", 
+		table : ["Yellow", "Red"],
+		sprite : [spr_spring_diagonal_yellow,spr_spring_diagonal_red],
+		replace : true,
+		names : ["YELLOW", "RED"]
+		};
+	attribute_mod[? obj_spring_vertical] = {
+		attribute : "spring_type", 
+		table : ["Yellow", "Red"],
+		sprite : [spr_spring_vertical_yellow,spr_spring_vertical_red],
+		replace : true,
+		names : ["YELLOW", "RED"]
+		};
+	attribute_mod[? obj_spring_horizontal] = {
+		attribute : "spring_type", 
+		table : ["Yellow", "Red"],
+		sprite : [spr_spring_horizontal_yellow,spr_spring_horizontal_red],
+		replace : true,
+		names : ["YELLOW", "RED"]
+		};
 	
 	// The current selected object within debug mode
 	object_select = 0;

@@ -1,5 +1,9 @@
 	teleport_id = 0;
 	in_excluded_room = false
+	object_flip = [1,1];
+	// Resets the tiles for the next frame
+	tiles_detected = [];
+	tiles_detected_length = 0;
 	for(var i = 0; i < array_length(required_objects); ++i) {
 		in_excluded_room |= !instance_exists(required_objects);
 	}

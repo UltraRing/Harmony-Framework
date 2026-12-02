@@ -267,14 +267,41 @@
 	
 	//Disable not in debug mode
 	if(!debug || !instance_exists(obj_player)) exit;
-	
+	var obj_ind = object_list[object_select];
 	// Preview item left
 	var left_select = math_wrap(object_select-1,0,object_list_length-1)
 	var sprite_left = object_get_sprite(object_list[left_select]);
 	draw_sprite_ext(sprite_left, 0, cursor_x + cx-24, cursor_y + cy-4,(object_list_metadata[left_select].image_xscale * object_flip[0])/2,(object_list_metadata[left_select].image_yscale * object_flip[1])/2,0,c_white,0.75*(clamp((selection_fade_timer)/100,0.0,1.0)));
 	
-	var sprite = object_get_sprite(object_list[object_select]);
-	draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,object_list_metadata[object_select].image_xscale * object_flip[0],object_list_metadata[object_select].image_yscale * object_flip[1],0,c_white,0.75);
+	var sprite = object_get_sprite(obj_ind);
+	var obj_meta = object_list_metadata[object_select];
+	
+	// For the attribute sprite
+	if(ds_map_exists(attribute_mod,obj_ind))
+	{
+		// The things I do to get a replace function...
+		if(variable_struct_exists(attribute_mod[? obj_ind], "replace"))
+		{
+			if(!attribute_mod[? obj_ind].replace)
+			draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
+		}
+		else
+			draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
+			
+		var offsets = [0,0];
+		
+		if(variable_struct_exists(attribute_mod[? obj_ind], "offset"))
+		{
+			offsets = attribute_mod[? obj_ind].offset;
+		}
+		if(variable_struct_exists(attribute_mod[? obj_ind], "sprite"))
+		{
+			var map_sprites = attribute_mod[? obj_ind].sprite;
+			draw_sprite_ext(map_sprites[math_wrap(attribute_select,0,array_length(map_sprites))], 0, cursor_x + cx + offsets[0] * object_flip[0], cursor_y + cy + offsets[1] * object_flip[1], obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
+		}
+	}
+	else
+		draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
 	
 	// Preview item right
 	var right_select = math_wrap(object_select+1,0,object_list_length-1)
@@ -293,11 +320,21 @@
 	
 	draw_set_follow_end();
 	
+	// Debug mode object info
 	draw_set_halign(fa_center);
 	draw_set_font(global.font_small);
-	var obj_ind = object_list[object_select];
+	
+	// Whether the object was copied or not
 	var metadata_text = (object_select >= object_list_length_start ? " (METADATA)" : "");
-	var attribute_text = ds_map_exists(attribute_mod,obj_ind) ? " " + string(attribute_select) : "";
+	// Attribute name
+	var attribute_text = "";
+	if(ds_map_exists(attribute_mod,obj_ind))
+	{
+		if(variable_struct_exists(attribute_mod[? obj_ind], "names"))
+			attribute_text = " " + attribute_mod[? obj_ind].names[attribute_select];
+		else
+			attribute_text = " " + string(attribute_select)
+	}
 	draw_text(cursor_x + cx, cursor_y - 32 + cy, string_upper(object_get_name(obj_ind)+metadata_text+attribute_text));
 		
 	//if(mouse_check_button(mb_left) && keyboard_check(vk_lshift))
