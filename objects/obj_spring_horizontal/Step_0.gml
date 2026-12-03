@@ -18,7 +18,10 @@
 		animation_set_frame(animator, 1);
 		
 		sound_play(sfx_spring);
-		
+
+		if(global.mania_spring == false)
+			player.x += 8 * sign(image_xscale);
+
 		if(player.ground && !detach_sides || player.ground && player.mode == 0 && detach_sides)
 		{
 			player.ground_speed = -spring_power * sign(image_xscale) * player.y_dir;

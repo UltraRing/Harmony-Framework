@@ -15,6 +15,9 @@
 		//skip the first, idle frame to have the animation start immediatly
 		animation_set_frame(animator, 1);
 		
+		if(global.mania_spring == false)
+			player.y += 8	
+
 		switch(m)
 		{
 			case 0:
@@ -29,7 +32,6 @@
 			player.ground_speed = spring_power * player.x_dir;
 			break;
 		}
-		
 		sound_play(sfx_spring);
 	}
 	
@@ -37,8 +39,13 @@
 	{
 		animator.animation_finished = false;
 		triggered = true;
-		animation_set_frame(animator, 1);
 
+		//skip the first, idle frame to have the animation start immediatly
+		animation_set_frame(animator, 1);
+		
+		if(global.mania_spring == false)
+			player.y -= 8
+			
 		switch(m)
 		{
 			case 0:
@@ -52,9 +59,8 @@
 			player.facing = -player.x_dir;
 			player.ground_speed = -spring_power * player.x_dir;
 			break;
-		}
-		
-		sound_play(sfx_spring);
+		}	
+		sound_play(sfx_spring);		
 	}
 	
 	//Reset the trigger

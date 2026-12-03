@@ -17,6 +17,13 @@
 			
 		//Player stuff
 		var player = instance_nearest(x, y, obj_player)
+		
+		if(global.mania_spring == false)
+		{
+			player.x += 8 * sign(image_xscale)
+			player.y += 8 * sign(image_yscale)
+		}
+		
 		with(player)
 		{
 			state = player_state_spring;
