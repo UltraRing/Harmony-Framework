@@ -258,7 +258,7 @@
 		cursor_x = mouse_x - cx;
 		cursor_y = mouse_y - cy;
 	var check_shift = keyboard_check(vk_lshift);
-	var mouse_wheel_v = mouse_wheel_down()-mouse_wheel_up();
+	var mouse_wheel_v = mouse_wheel_up()-mouse_wheel_down();
 	if(check_shift) 
 	{
 		// Change scale of object
@@ -267,13 +267,18 @@
 		
 		// Change attributes of object
 		if(mouse_wheel_v != 0 && curr_table != noone)
-			attribute_select = math_wrap(attribute_select-mouse_wheel_v,0,array_length(curr_table)-1);
+		{
+			attribute_select = math_wrap(attribute_select+mouse_wheel_v,0,array_length(curr_table)-1);
+			selection_fade_timer = 100;
+			object_select_dir = 0;
+		}
 	}
 	else {
 		//The scroll!
 		if(mouse_wheel_v != 0)
 		{
-			object_select -= mouse_wheel_v;
+			object_select += mouse_wheel_v;
+			object_select_dir = mouse_wheel_v;
 			selection_fade_timer = 100;
 			attribute_select = 0;
 		}

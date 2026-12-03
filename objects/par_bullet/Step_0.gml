@@ -28,6 +28,12 @@
 			}
 		}
 	}
+	//Reflect from shields
+	if(player_insta_shield_collide())
+	{
+		x_speed *= -2;
+		y_speed *= -2;
+	}
 	//Destroy off screen
 	if(!instance_on_screen(64, 64)) 
 	{

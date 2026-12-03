@@ -71,6 +71,7 @@
 	dev_menu_add_option_flag("Spindash Flag", "use_spindash");
 	dev_menu_add_option_flag("Airroll Flag", "use_airroll");
 	dev_menu_add_option_flag("Dropdash Flag", "use_dropdash");
+	dev_menu_add_option_flag("InstaShld Flag", "use_insta_shield");
 	dev_menu_add_option_flag("Peelout Flag", "use_peelout");
 	dev_menu_add_option_flag("Debug Col", "debug_collision");
 	
