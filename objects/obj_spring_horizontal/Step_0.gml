@@ -13,6 +13,10 @@
 	{
 		triggered = true;
 		animator.animation_finished = false;
+		
+		//skip the first, idle frame to have the animation start immediatly
+		animation_set_frame(animator, 1);
+		
 		sound_play(sfx_spring);
 		
 		if(player.ground && !detach_sides || player.ground && player.mode == 0 && detach_sides)
@@ -36,14 +40,14 @@
 		}
 	}
 	
-	//Stop the animation
-	if(!triggered) 
-	{
-		animation_set_frame(animator, 0);
-	}
-	
 	//Reset the trigger
 	if(animation_has_finished(animator) && triggered) 
 	{
 		triggered = false;
+	}
+	
+	//Stop the animation
+	if(!triggered) 
+	{
+		animation_set_frame(animator, 0);
 	}

@@ -12,6 +12,9 @@
 		animator.animation_finished = false;
 		triggered = true;
 		
+		//skip the first, idle frame to have the animation start immediatly
+		animation_set_frame(animator, 1);
+		
 		switch(m)
 		{
 			case 0:
@@ -34,7 +37,8 @@
 	{
 		animator.animation_finished = false;
 		triggered = true;
-		
+		animation_set_frame(animator, 1);
+
 		switch(m)
 		{
 			case 0:
@@ -53,14 +57,14 @@
 		sound_play(sfx_spring);
 	}
 	
-	//Stop the animation
-	if(!triggered) 
-	{
-		animation_set_frame(animator, 0);
-	}
-	
 	//Reset the trigger
 	if(animation_has_finished(animator) && triggered) 
 	{
 		triggered = false;
+	}
+	
+	//Stop the animation
+	if(!triggered) 
+	{
+		animation_set_frame(animator, 0);
 	}

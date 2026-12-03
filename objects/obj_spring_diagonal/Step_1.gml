@@ -9,6 +9,10 @@
 		animator.animation_finished = false;
 		inside_trigger = true;
 		triggered = true;
+		
+		//skip the first, idle frame to have the animation start immediatly
+		animation_set_frame(animator, 1);
+		
 		sound_play(sfx_spring);
 			
 		//Player stuff
@@ -23,13 +27,7 @@
 
 		}
 	}
-	
-	//Stop the animation
-	if(!triggered) 
-	{
-		animation_set_frame(animator, 0);
-	}
-	
+
 	//Reset the inside trigger
 	if(!player_collide_object())
 	{
@@ -40,4 +38,10 @@
 	if(animation_has_finished(animator) && triggered) 
 	{
 		triggered = false;
+	}
+	
+	//Stop the animation
+	if(!triggered) 
+	{
+		animation_set_frame(animator, 0);
 	}

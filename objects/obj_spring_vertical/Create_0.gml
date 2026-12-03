@@ -9,12 +9,12 @@
 	switch(spring_type)
 	{
 		case "Yellow":
-			animation_add(0, spr_spring_vertical_yellow, 0.6, 0, false);
+			animation_add(0, spr_spring_vertical_yellow, 0.25, 0, false);
 			spring_power = 10;
 		break;
 		
 		case "Red":
-			animation_add(0, spr_spring_vertical_red, 0.6, 0, false);
+			animation_add(0, spr_spring_vertical_red, 0.25, 0, false);
 			spring_power = 16;
 		break;
 	}
