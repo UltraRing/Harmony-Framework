@@ -271,11 +271,12 @@
 	// Preview item left
 	var left_select = math_wrap(object_select-1,0,object_list_length-1)
 	var sprite_left = object_get_sprite(object_list[left_select]);
-	draw_sprite_ext(sprite_left, 0, cursor_x + cx-24, cursor_y + cy-4,(object_list_metadata[left_select].image_xscale * object_flip[0])/2,(object_list_metadata[left_select].image_yscale * object_flip[1])/2,0,c_white,0.75*(clamp((selection_fade_timer)/100,0.0,1.0)));
+	draw_sprite_ext(sprite_left, 0, cursor_x + cx-24, cursor_y + cy-4,(object_list_metadata[left_select].image_xscale * object_flip[0])/2,(object_list_metadata[left_select].image_yscale * object_flip[1])/2,0,c_white,0.75*(clamp((abs(selection_fade_timer*object_select_dir))/100,0.0,1.0)));
 	
 	var sprite = object_get_sprite(obj_ind);
 	var obj_meta = object_list_metadata[object_select];
-	
+	printd(sprite_get_name(sprite),20);
+	var sprite_pos = [cursor_x + cx + (ease_in_expo(max(selection_fade_timer-90,0)/10)*8*object_select_dir), cursor_y + cy + ease_in_expo(max(selection_fade_timer-90,0)/10)*8 * (1-abs(object_select_dir))];
 	// For the attribute sprite
 	if(ds_map_exists(attribute_mod,obj_ind))
 	{
@@ -283,10 +284,10 @@
 		if(variable_struct_exists(attribute_mod[? obj_ind], "replace"))
 		{
 			if(!attribute_mod[? obj_ind].replace)
-			draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
+			draw_sprite_ext(sprite, 0, sprite_pos[0], sprite_pos[1],obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
 		}
 		else
-			draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
+			draw_sprite_ext(sprite, 0, sprite_pos[0], sprite_pos[1],obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
 			
 		var offsets = [0,0];
 		
@@ -297,16 +298,16 @@
 		if(variable_struct_exists(attribute_mod[? obj_ind], "sprite"))
 		{
 			var map_sprites = attribute_mod[? obj_ind].sprite;
-			draw_sprite_ext(map_sprites[math_wrap(attribute_select,0,array_length(map_sprites))], 0, cursor_x + cx + offsets[0] * object_flip[0], cursor_y + cy + offsets[1] * object_flip[1], obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
+			draw_sprite_ext(map_sprites[math_wrap(attribute_select,0,array_length(map_sprites))], 0, sprite_pos[0] + offsets[0] * object_flip[0], sprite_pos[1] + offsets[1] * object_flip[1], obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
 		}
 	}
 	else
-		draw_sprite_ext(sprite, 0, cursor_x + cx, cursor_y + cy,obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
+		draw_sprite_ext(sprite, 0, sprite_pos[0], sprite_pos[1],obj_meta.image_xscale * object_flip[0], obj_meta.image_yscale * object_flip[1],0,c_white,0.75);
 	
 	// Preview item right
 	var right_select = math_wrap(object_select+1,0,object_list_length-1)
 	var sprite_right = object_get_sprite(object_list[right_select]);
-	draw_sprite_ext(sprite_right, 0, cursor_x + cx+24, cursor_y + cy-4,(object_list_metadata[right_select].image_xscale * object_flip[0])/2,(object_list_metadata[right_select].image_yscale * object_flip[1])/2,0,c_white,0.75*(clamp((selection_fade_timer)/100,0.0,1.0)));
+	draw_sprite_ext(sprite_right, 0, cursor_x + cx+24, cursor_y + cy-4,(object_list_metadata[right_select].image_xscale * object_flip[0])/2,(object_list_metadata[right_select].image_yscale * object_flip[1])/2,0,c_white,0.75*(clamp((abs(selection_fade_timer*object_select_dir))/100,0.0,1.0)));
 	
 	// Make the HUD follow the camera
 	draw_set_follow_camera();

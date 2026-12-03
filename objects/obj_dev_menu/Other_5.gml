@@ -1,0 +1,1 @@
+global.process_objects = true;
