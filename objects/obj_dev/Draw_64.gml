@@ -72,11 +72,15 @@
 			// Draw other variables of player
 			draw_set_color(c_black);
 			for(var i = 0; i < player_debug_length; ++i) {
-				draw_text(gw-256-shadow_off_x+text_offset_x,48+shadow_off_y+text_offset_y+i*8,string_upper(player_debug_values[i] + ": " + string(variable_instance_get(obj_player,player_debug_values[i]))))
+				var debug_val = variable_instance_get(obj_player,player_debug_values[i]);
+				var val = is_bool(debug_val) ? (debug_val ? "TRUE" : "FALSE") : string(debug_val);
+				draw_text(gw-256-shadow_off_x+text_offset_x,48+shadow_off_y+text_offset_y+i*8,string_upper(player_debug_values[i] + ": " + val))
 			}
 			draw_set_colour(c_white);
 			for(var i = 0; i < player_debug_length; ++i) {
-				draw_text(gw-256+text_offset_x,48+text_offset_y+i*8,string_upper(player_debug_values[i] + ": " + string(variable_instance_get(obj_player,player_debug_values[i]))))
+				var debug_val = variable_instance_get(obj_player,player_debug_values[i]);
+				var val = is_bool(debug_val) ? (debug_val ? "TRUE" : "FALSE") : string(debug_val);
+				draw_text(gw-256+text_offset_x,48+text_offset_y+i*8,string_upper(player_debug_values[i] + ": " + val))
 			}
 			
 			// Separated the shield debug since it doesn't have the shield name normally
@@ -121,13 +125,15 @@
 			for(var i = 0; i < curr_submenu.selected_instance_length; ++i) {
 				var _key = curr_submenu.instance_keys[i]
 				var _values = curr_submenu.selected_instance_var[$ _key]
-				draw_text(gw-256+shadow_off_x+text_offset_x,32+shadow_off_y+text_offset_y+i*8,string_upper(_key + ": " + string(_values)))
+				var val_to_display = is_bool(_values) ? (_values ? "TRUE" : "FALSE") : string(_values)
+				draw_text(gw-256+shadow_off_x+text_offset_x,32+shadow_off_y+text_offset_y+i*8,string_upper(_key + ": " + val_to_display))
 			}
 			draw_set_colour(c_white);
 			for(var i = 0; i < curr_submenu.selected_instance_length; ++i) {
 				var _key = curr_submenu.instance_keys[i]
 				var _values = curr_submenu.selected_instance_var[$ _key]
-				draw_text(gw-256+text_offset_x,32+text_offset_y+i*8,string_upper(_key + ": " + string(_values)))
+				var val_to_display = is_bool(_values) ? (_values ? "TRUE" : "FALSE") : string(_values)
+				draw_text(gw-256+text_offset_x,32+text_offset_y+i*8,string_upper(_key + ": " + val_to_display))
 			}
 		}
 		draw_set_colour(c_black);
@@ -145,7 +151,8 @@
 		
 		draw_text(0, 0, "Total Step Time: " + string_format(t, 2, 4))
 		draw_text(0, 8, "Object Culling Pool: " + string(ds_list_size(obj_level.instance_list)))
+		draw_text(0, 16, "Mouse X: " + string(mouse_x - camera_get_view_x(view_camera[view_current])) + " Mouse Y: " + string(mouse_y - camera_get_view_y(view_camera[view_current])))
 		if(instance_exists(instance_near_mouse))
-		draw_text(0,16,"Hover Target: " + string(object_get_name(instance_near_mouse.object_index)))
+		draw_text(0,24,"Hover Target: " + string(instance_near_mouse.id) + "(" + string(object_get_name(instance_near_mouse.object_index)) + ")")
 	}
 	

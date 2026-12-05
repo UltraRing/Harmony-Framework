@@ -6,6 +6,7 @@
 	var player = player_find(0);
 	var m = detach_sides ? 0 : player.mode;
 	
+	// Right-side up spring
 	if(c == COLLISION.TOP && sign(image_yscale) == 1 && !semi_solid || c 
 	&& sign(image_yscale) == 1 && semi_solid)
 	{
@@ -15,9 +16,15 @@
 		//skip the first, idle frame to have the animation start immediatly
 		animation_set_frame(animator, 1);
 		
-		if(global.mania_spring == false)
-			player.y += 8	
-
+		if(!sound_trigger)
+		{
+			if(global.mania_spring == false)
+				player.y = bbox_top + 8 - player.hitbox_h;	
+			
+			// Play spring sound
+			sound_play(sfx_spring);
+		}
+		sound_trigger = false;
 		switch(m)
 		{
 			case 0:
@@ -32,7 +39,6 @@
 			player.ground_speed = spring_power * player.x_dir;
 			break;
 		}
-		sound_play(sfx_spring);
 	}
 	
 	if(c == COLLISION.BOTTOM && sign(image_yscale) == -1 && !semi_solid)
@@ -43,8 +49,14 @@
 		//skip the first, idle frame to have the animation start immediatly
 		animation_set_frame(animator, 1);
 		
-		if(global.mania_spring == false)
-			player.y -= 8
+		if(!sound_trigger)
+		{
+			if(global.mania_spring == false)
+				player.y = bbox_bottom - 8 + player.hitbox_h;	
+			
+			// Play spring sound
+			sound_play(sfx_spring);
+		}
 			
 		switch(m)
 		{
@@ -59,8 +71,7 @@
 			player.facing = -player.x_dir;
 			player.ground_speed = -spring_power * player.x_dir;
 			break;
-		}	
-		sound_play(sfx_spring);		
+		}		
 	}
 	
 	//Reset the trigger
@@ -74,3 +85,6 @@
 	{
 		animation_set_frame(animator, 0);
 	}
+	
+	// Genius at its finest
+	sound_trigger = !!c;

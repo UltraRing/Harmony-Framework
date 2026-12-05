@@ -1,5 +1,6 @@
 /// @description Values
 	triggered = false;
+	sound_trigger = false;
 	spring_power = 10;
 	
 	//Create the new animator

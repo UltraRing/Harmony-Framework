@@ -116,7 +116,7 @@
 	graded_surf = surface_create(WINDOW_WIDTH * 2, WINDOW_HEIGHT * 2);
 	
 	// PLAYER DEBUG
-	player_debug_values = ["character","mode","plane","facing","x","y","x_speed", "y_speed","x_dir","y_dir", "ground_speed","ground_angle","visual_angle","control_lock"]
+	player_debug_values = ["character","mode","plane","facing","x","y","x_speed", "y_speed","x_dir","y_dir","ground","ground_speed","ground_angle","visual_angle","control_lock"]
 	player_debug_length = array_length(player_debug_values);
 	
 	// OBJECT DEBUG

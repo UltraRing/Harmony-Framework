@@ -2,8 +2,9 @@
 	//Update the animator
 	animator_update(animator);
 	
+	var c = player_collide_object();
 	//Hit from the bottom
-	if(player_collide_object() && !triggered && !inside_trigger)
+	if(c && !triggered && !inside_trigger)
 	{
 		//Spring code
 		animator.animation_finished = false;
@@ -12,18 +13,22 @@
 		
 		//skip the first, idle frame to have the animation start immediatly
 		animation_set_frame(animator, 1);
-		
-		sound_play(sfx_spring);
 			
 		//Player stuff
 		var player = instance_nearest(x, y, obj_player)
 		
-		if(global.mania_spring == false)
+		if(!sound_trigger)
 		{
-			player.x += 8 * sign(image_xscale)
-			player.y += 8 * sign(image_yscale)
+			if(global.mania_spring == false)
+			{
+				player.x += sign(image_xscale) * 8;
+				player.y += sign(image_yscale) * 8;
+			}
+			
+			// Play spring sound
+			sound_play(sfx_spring);
 		}
-		
+		sound_trigger = false;
 		with(player)
 		{
 			state = player_state_spring;
@@ -52,3 +57,5 @@
 	{
 		animation_set_frame(animator, 0);
 	}
+	
+	sound_trigger = !!c;

@@ -11,6 +11,11 @@
 		instance_destroy();
 	}
 	
+	// Destroy puase menu when enabled
+	if(instance_exists(obj_pause))
+	{
+		instance_destroy(obj_pause);
+	}
 	//Cool down the exit timer
 	cool_down = max(cool_down - 1, 0);
 	

@@ -1,7 +1,5 @@
 /// @description Script	
 	
-	if(instance_exists(obj_dev_menu))
-		exit;
 	timer++;
 	
 	animator_update(animator);

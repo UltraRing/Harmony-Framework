@@ -1,5 +1,6 @@
 /// @description Values
 	triggered = false;
+	sound_trigger = false;
 	inside_trigger = false;
 	spring_power = 10;
 	
