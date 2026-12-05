@@ -193,6 +193,11 @@
 	            draw_col_point(hitbox_w, -hitbox_h-1);
 			}
             draw_sprite(spr_point,0,floor(x)-1,floor(y))
+			
+			
+			// Draw circle around electric shield
+			if(shield == SHIELD.ELECTRIC)
+				draw_circle(x, y, 64, true);
         }
     }
 	
