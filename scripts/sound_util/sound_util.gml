@@ -14,7 +14,7 @@ function sound_play(sound, loop = false, gain = 1.0, interrupt = true, emitter =
 		audio_stop_sound(sound);
 	
 	//Play the sound
-	return audio_play_sound_on(emitter, sound, 0, loop, global.sfx_volume * gain);
+	return audio_play_sound_on(emitter, sound, loop, 0, global.sfx_volume * gain);
 }
 
 function sound_ring_pan_play(gain = 1.0){	  
