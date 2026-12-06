@@ -142,7 +142,7 @@ function player_animation_list()
 		animation_add(ANIM.HURT, spr_knuckles_hurt, 0.3, 0, false, false);
 		animation_add(ANIM.DIE, spr_knuckles_death, 0.3, 0, false, false);
 		animation_add(ANIM.KNUXGLIDE, spr_knuckles_glide, 0.15, 0, true, false);
-		animation_add(ANIM.KNUXGLIDETURN, spr_knuckles_turn, 0.12, 0, false, false);
+		animation_add(ANIM.KNUXGLIDETURN, spr_knuckles_glide_turn, 0.12, 0, false, false);
 		animation_add(ANIM.KNUXCLIMBUP, spr_knuckles_climb, 0.12, 0, true, false);
 		animation_add(ANIM.KNUXCLIMBDOWN, spr_knuckles_climb_down, 0.12, 0, true, false);
 		animation_add(ANIM.KNUXCLIMBIDLE, spr_knuckles_climb_idle, 0.12, 0, false, false);

@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
-  "%Name":"spr_knuckles_turn",
+  "%Name":"spr_knuckles_glide_turn",
   "bboxMode":0,
-  "bbox_bottom":46,
+  "bbox_bottom":45,
   "bbox_left":9,
   "bbox_right":59,
-  "bbox_top":22,
+  "bbox_top":21,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
@@ -23,9 +23,9 @@
   "layers":[
     {"$GMImageLayer":"","%Name":"cf17d417-2cc6-448f-8100-a3c618415de0","blendMode":0,"displayName":"default","isLocked":false,"name":"cf17d417-2cc6-448f-8100-a3c618415de0","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
-  "name":"spr_knuckles_turn",
+  "name":"spr_knuckles_glide_turn",
   "nineSlice":null,
-  "origin":9,
+  "origin":4,
   "parent":{
     "name":"Knuckles",
     "path":"folders/Sprites/Player Sprites/Knuckles.yy",
@@ -35,7 +35,7 @@
   "resourceVersion":"2.0",
   "sequence":{
     "$GMSequence":"v1",
-    "%Name":"spr_knuckles_turn",
+    "%Name":"spr_knuckles_glide_turn",
     "autoRecord":true,
     "backdropHeight":768,
     "backdropImageOpacity":0.5,
@@ -59,7 +59,7 @@
       "resourceType":"KeyframeStore<MomentsEventKeyframe>",
       "resourceVersion":"2.0",
     },
-    "name":"spr_knuckles_turn",
+    "name":"spr_knuckles_glide_turn",
     "playback":1,
     "playbackSpeed":30.0,
     "playbackSpeedType":0,
@@ -73,20 +73,20 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"092fa779-70b8-4c77-9454-a1f58ce44c47","path":"sprites/spr_knuckles_turn/spr_knuckles_turn.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"092fa779-70b8-4c77-9454-a1f58ce44c47","path":"sprites/spr_knuckles_glide_turn/spr_knuckles_glide_turn.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"6c98b78b-6374-4cef-84c0-3a7872cb93a7","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6d18ee2b-3831-47f7-811d-a24941f93337","path":"sprites/spr_knuckles_turn/spr_knuckles_turn.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6d18ee2b-3831-47f7-811d-a24941f93337","path":"sprites/spr_knuckles_glide_turn/spr_knuckles_glide_turn.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"95bc1879-f5b6-41f5-8c29-27072f17ff43","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"25a05bf2-1cf9-4d97-818b-96739306ff80","path":"sprites/spr_knuckles_turn/spr_knuckles_turn.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"25a05bf2-1cf9-4d97-818b-96739306ff80","path":"sprites/spr_knuckles_glide_turn/spr_knuckles_glide_turn.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"34aaba7f-75e2-4409-b063-2d6c519d0b5e","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
     "xorigin":32,
-    "yorigin":33,
+    "yorigin":32,
   },
   "swatchColours":null,
   "swfPrecision":2.525,
