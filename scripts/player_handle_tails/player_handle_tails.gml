@@ -86,8 +86,8 @@ function player_handle_tails()
 			tails.facing = facing;
 			
 			// Adjust the offset
-			tails.offset_x = -11 * -facing;
-			tails.offset_y = -3;
+			tails.offset_x = -8 * -facing;
+			tails.offset_y = 0;
 			
 			// Play the normal animation
 			animation_play(tails.animator, ANIM.TAILS_NORMAL);
@@ -99,7 +99,7 @@ function player_handle_tails()
 			tails.facing = facing;
 			
 			// Adjust the offset
-			tails.offset_x = 5 * -facing;
+			tails.offset_x = 3 * -facing;
 			tails.offset_y = -8;
 			
 			// Play the normal animation

@@ -33,12 +33,11 @@
 			{
 				if(global.mania_spring == false)
 					player.y += sign(image_yscale)*8;
-			
-			
-				// Play spring sound
-				sound_play(sfx_spring);
 			}
 			sound_trigger = false;
+			
+			// Play spring sound
+			sound_play(sfx_spring);
 		}
 	}
 

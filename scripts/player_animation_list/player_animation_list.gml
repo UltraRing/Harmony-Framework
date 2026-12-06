@@ -104,12 +104,12 @@ function player_animation_list()
 		animation_add(ANIM.LOOKUP, spr_tails_lookup, 0.4, 0, false, false);
 		animation_add(ANIM.SPINDASH, spr_tails_spindash, 0.6, 0, true, false);
 		animation_add(ANIM.SPRING, spr_tails_spring, 0.4, 0, true, false);
-		animation_add(ANIM.SKID, spr_tails_skid, 0.4, 0, false, false);
+		animation_add(ANIM.SKID, spr_tails_skid, 0.2, 0, true, false);
 		animation_add(ANIM.SKIDTURN, spr_tails_skidturn, 0.3, 0, false, false);
 		animation_add(ANIM.HURT, spr_tails_hurt, 0.3, 0, false, false);
-		animation_add(ANIM.DIE, spr_tails_die, 0.3, 0, false, false);
+		animation_add(ANIM.DIE, spr_tails_death, 0.3, 0, false, false);
 		animation_add(ANIM.TAILSFLY, spr_tails_fly, 0.3, 0, true, false);
-		animation_add(ANIM.TAILSTIRED, spr_tails_tired, 0.2, 0, true, false);
+		animation_add(ANIM.TAILSTIRED, spr_tails_fly_tired, 0.2, 0, true, false);
 		animation_add(ANIM.TAILSSWIM, spr_tails_swim, 0.3, 0, true, false);
 		animation_add(ANIM.TAILSSWIMTIRED, spr_tails_swim_tired, 0.2, 0, true, false);	
 		animation_add(ANIM.DROWN, spr_tails_drown, 0.3, 0, false, false);
@@ -118,12 +118,12 @@ function player_animation_list()
 		animation_add(ANIM.LEDGE1, spr_tails_ledge_left, 0.1, 0, true, false);
 		animation_add(ANIM.LEDGE2, spr_tails_ledge_right, 0.1, 0, true, false);
 		animation_add(ANIM.VICTORY, spr_tails_victory, 0.1, 0, false, false);
-		animation_add(ANIM.TRANSFORM, spr_tails_transform, 0.4, 0, false, false);
+		animation_add(ANIM.TRANSFORM, spr_tails_transform, 0.4, 1, true, false);
 		animation_add(ANIM.CORKSCREW, spr_tails_corkscrew, 0.2, 0, true, false);
 		
 		// Tails' tails animations
-		animation_add(ANIM.TAILS_NORMAL, spr_tails_tail1, 0.15, 0, true, false);
-		animation_add(ANIM.TAILS_ROLL, spr_tails_tail2, 0.25, 0, true, false);
+		animation_add(ANIM.TAILS_NORMAL, spr_tails_tail_normal, 0.15, 0, true, false);
+		animation_add(ANIM.TAILS_ROLL, spr_tails_tail_roll, 0.25, 0, true, false);
 		break;
 		
 		case CHAR_KNUX:
