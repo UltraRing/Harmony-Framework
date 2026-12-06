@@ -22,7 +22,13 @@
 			ds_list_delete(instance_list, i);
 			continue;
 		}
-			
+		// Destroy instance and remove from queue
+		if(inst.query_deletion)
+		{
+			instance_destroy(inst.inst_id);
+			ds_list_delete(instance_list, i);
+			continue;
+		}
 		// Check if the object is inside the culling area
 		if(inst.flag & CULL_FLAG.CHECK_ENTITY_POS)
 		{

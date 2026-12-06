@@ -12,6 +12,9 @@ function game_macros()
 	#macro CULL_REGION_W 128
 	#macro CULL_REGION_H 128
 	
+	// Culling delete instance and queue
+	#macro CULL_INSTANCE_DESTROY culling_struct.query_deletion
+	
 	// Culling region offsets for moving platforms
 	#macro PLATFORM_CULL_W 32
 	#macro PLATFORM_CULL_H 32

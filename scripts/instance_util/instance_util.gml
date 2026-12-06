@@ -270,7 +270,8 @@ function instance_register_culling(culling_region = noone, on_culling = noone, f
 		type : CULL_TYPE.DEACTIVATE,
 		cull_flag : false,
 		culled : on_culling,
-		flag : flags
+		flag : flags,
+		query_deletion : false
 	}
 	
 	// Add the object to the list
