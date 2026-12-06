@@ -711,6 +711,8 @@
     {"id":{"name":"spr_spring_vertical_red","path":"sprites/spr_spring_vertical_red/spr_spring_vertical_red.yy",},},
     {"id":{"name":"spr_spring_vertical_yellow","path":"sprites/spr_spring_vertical_yellow/spr_spring_vertical_yellow.yy",},},
     {"id":{"name":"spr_super_sonic_idle","path":"sprites/spr_super_sonic_idle/spr_super_sonic_idle.yy",},},
+    {"id":{"name":"spr_super_sonic_ledge_left","path":"sprites/spr_super_sonic_ledge_left/spr_super_sonic_ledge_left.yy",},},
+    {"id":{"name":"spr_super_sonic_ledge_right","path":"sprites/spr_super_sonic_ledge_right/spr_super_sonic_ledge_right.yy",},},
     {"id":{"name":"spr_super_sonic_lookdown","path":"sprites/spr_super_sonic_lookdown/spr_super_sonic_lookdown.yy",},},
     {"id":{"name":"spr_super_sonic_lookup","path":"sprites/spr_super_sonic_lookup/spr_super_sonic_lookup.yy",},},
     {"id":{"name":"spr_super_sonic_push","path":"sprites/spr_super_sonic_push/spr_super_sonic_push.yy",},},

@@ -59,7 +59,11 @@ function player_animation_list()
 			animation_add(ANIM.MAXRUN, spr_sonic_peelout, 0, 0, true, true);
 			animation_add(ANIM.LOOKDOWN, spr_sonic_lookdown, 0.4, 0, false, false);
 			animation_add(ANIM.LOOKUP, spr_sonic_lookup, 0.4, 0, false, false);
-			animation_add(ANIM.PUSH, spr_sonic_push, 0.1, 0, true, false);
+			animation_add(ANIM.PUSH, spr_sonic_push, 0.03125, 0, true, false);
+			animation_add(ANIM.SKID, spr_sonic_skid, 0.4, 0, false, false);
+			animation_add(ANIM.SKIDTURN, spr_sonic_skidturn, 0.3, 0, false, false);
+			animation_add(ANIM.LEDGE1, spr_sonic_ledge_left, 0.1, 0, true, false);
+			animation_add(ANIM.LEDGE2, spr_sonic_ledge_right, 0.1, 0, true, false);
 		} 
 		else 
 		{
@@ -70,19 +74,19 @@ function player_animation_list()
 			animation_add(ANIM.MAXRUN, spr_super_sonic_run, 0, 0, true, true);
 			animation_add(ANIM.LOOKDOWN, spr_super_sonic_lookdown, 0.4, 0, false, false);
 			animation_add(ANIM.LOOKUP, spr_super_sonic_lookup, 0.4, 0, false, false);
-			animation_add(ANIM.PUSH, spr_super_sonic_push, 0.1, 0, true, false);
+			animation_add(ANIM.PUSH, spr_super_sonic_push, 0.03125, 0, true, false);
+			animation_add(ANIM.SKID, spr_super_sonic_skid, 0.4, 0, false, false);
+			animation_add(ANIM.SKIDTURN, spr_super_sonic_skidturn, 0.3, 0, false, false);
+			animation_add(ANIM.LEDGE1, spr_super_sonic_ledge_left, 0.1, 0, true, false);
+			animation_add(ANIM.LEDGE2, spr_super_sonic_ledge_right, 0.1, 0, true, false);
 		}
 		animation_add(ANIM.ROLL, spr_sonic_roll, 0, 0, true, true);
 		animation_add(ANIM.SPINDASH, spr_sonic_spindash, 0.6, 0, true, false);
 		animation_add(ANIM.SPRING, spr_sonic_spring, 0.4, 0, true, false);
-		animation_add(ANIM.SKID, spr_sonic_skid, 0.4, 0, false, false);
-		animation_add(ANIM.SKIDTURN, spr_sonic_skidturn, 0.3, 0, false, false);
 		animation_add(ANIM.HURT, spr_sonic_hurt, 0.3, 0, false, false);
 		animation_add(ANIM.DIE, spr_sonic_death, 0.3, 0, false, false);
 		animation_add(ANIM.DROWN, spr_sonic_drown, 0.3, 0, false, false);
 		animation_add(ANIM.BREATHE, spr_sonic_breathe, 16, 0, false, true);
-		animation_add(ANIM.LEDGE1, spr_sonic_ledge_left, 0.1, 0, true, false);
-		animation_add(ANIM.LEDGE2, spr_sonic_ledge_right, 0.1, 0, true, false);
 		animation_add(ANIM.VICTORY, spr_sonic_victory, 0.1, 1, true, false);
 		animation_add(ANIM.TRANSFORM, spr_sonic_transform, 0.4, 3, true, false);
 		animation_add(ANIM.CORKSCREW, spr_sonic_corkscrew, 0.2, 0, true, false);
@@ -110,7 +114,7 @@ function player_animation_list()
 		animation_add(ANIM.TAILSSWIMTIRED, spr_tails_swim_tired, 0.2, 0, true, false);	
 		animation_add(ANIM.DROWN, spr_tails_drown, 0.3, 0, false, false);
 		animation_add(ANIM.BREATHE, spr_tails_breathe, 16, 0, false, true);
-		animation_add(ANIM.PUSH, spr_tails_push, 0.1, 0, true, false);
+		animation_add(ANIM.PUSH, spr_tails_push, 0.03125, 0, true, false);
 		animation_add(ANIM.LEDGE1, spr_tails_ledge_left, 0.1, 0, true, false);
 		animation_add(ANIM.LEDGE2, spr_tails_ledge_right, 0.1, 0, true, false);
 		animation_add(ANIM.VICTORY, spr_tails_victory, 0.1, 0, false, false);
@@ -149,7 +153,7 @@ function player_animation_list()
 		animation_add(ANIM.KNUXGETUP, spr_knuckles_getup, 0.2, 0, false, false);
 		animation_add(ANIM.DROWN, spr_knuckles_drown, 0.3, 0, false, false);
 		animation_add(ANIM.BREATHE, spr_knuckles_breathe, 16, 0, false, true);
-		animation_add(ANIM.PUSH, spr_knuckles_push, 0.1, 0, true, false);
+		animation_add(ANIM.PUSH, spr_knuckles_push, 0.125, 0, true, false);
 		animation_add(ANIM.LEDGE1, spr_knuckles_ledge_left, 0.1, 0, true, false);
 		animation_add(ANIM.LEDGE2, spr_knuckles_ledge_right, 0.1, 0, true, false);
 		animation_add(ANIM.VICTORY, spr_knuckles_victory, 0.1, 0, false, false);
