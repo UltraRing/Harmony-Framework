@@ -20,7 +20,7 @@
 		if(!sound_trigger)
 		{
 			if(global.mania_spring == false)
-				player.x = sign(image_xscale) == 1 ? bbox_left + 8 - player.wall_w : bbox_right - 8 + player.wall_w;
+				player.x += sign(image_xscale)*8;
 			
 			sound_play(sfx_spring);
 		}

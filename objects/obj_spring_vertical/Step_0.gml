@@ -19,7 +19,7 @@
 		if(!sound_trigger)
 		{
 			if(global.mania_spring == false)
-				player.y = bbox_top + 8 - player.hitbox_h;	
+				player.y += 8;
 			
 			// Play spring sound
 			sound_play(sfx_spring);
@@ -52,7 +52,7 @@
 		if(!sound_trigger)
 		{
 			if(global.mania_spring == false)
-				player.y = bbox_bottom - 8 + player.hitbox_h;	
+				player.y -= 8;
 			
 			// Play spring sound
 			sound_play(sfx_spring);
