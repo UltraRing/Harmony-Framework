@@ -46,7 +46,7 @@ function game_init_global_variables()
 	global.rings = 0;						//Global variable for rings
 	global.life = 3;						//Global variable for life
 	global.title_card = true;				//Flag that allows title card to be triggered, used in dev
-	global.emeralds = [true, true, true, true, true, true, true];				//List of active emeralds
+	global.emeralds = [false, false, false, false, false, false, false];				//List of active emeralds
 	global.col_tile = ["CollisionMain", "CollisionSemi", "CollisionA", "CollisionB"];	//List of collision layers
 	global.col_tile_sprite = ["","","",""];
 	global.collision_index = 0;
