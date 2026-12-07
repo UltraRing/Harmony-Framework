@@ -58,6 +58,30 @@ function dev_menu_add_option_flag(name, variable)
 	option_id++;
 }
 
+/// @self								obj_dev
+/// @description						Function used for adding an instance into the debug code
+/// @param {Asset.GMObject} instance	The instance to add
+function debug_add_instance(instance)
+{
+	with(obj_dev)
+	{
+		// Pushes the object into the array, THIS is the actual object being added
+		array_push(object_list,instance.object_index)
+				
+		// Grabs meta data for object
+		var meta_data = variable_instance_get_names(instance)
+		object_list_metadata[object_list_length] = {};
+		for(var i = 0; i < array_length(meta_data); ++i) {
+			object_list_metadata[object_list_length][$ meta_data[i]] = variable_instance_get(instance, meta_data[i]);
+		}
+		object_list_metadata[object_list_length].image_xscale = instance.image_xscale;
+		object_list_metadata[object_list_length].image_yscale = instance.image_yscale;
+		object_list_metadata[object_list_length].image_angle = instance.image_angle;
+		object_list_metadata[object_list_length].sprite_index = instance.sprite_index;
+		object_list_length++;
+	}
+}
+
 /// @self								obj_dev_menu
 /// @description						Function used for showing dev messages in-game
 /// @param {Real} variable				Variable data

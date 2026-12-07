@@ -14,6 +14,24 @@ function meta_instance_create()
     };
 }
 
+
+function sh_debug_add_instance(args)
+{
+	debug_add_instance(asset_get_index(args[1]));
+}
+
+function meta_debug_add_instance()
+{
+    return 
+    {
+        description: "add an object to debug",
+        arguments: ["<instance>"],
+        suggestions: [],
+        argumentDescriptions: ["go on, add it in"]
+    };
+}
+
+
 function sh_room_goto(args)
 {
 	var room_ = asset_get_index(args[1])
@@ -46,16 +64,19 @@ function sh_suicide(args)
 function sh_music_play(args)
 {
 	var sound = asset_get_index(args[1])
-	music_play(args[1], 0);
+	if(is_numeric(args[1]))
+		sound = global.music_map[args[1]]
+		
+	music_play(global.music_map[? sound][real(args[2])], 0);
 }
 
 function meta_music_play()
 {
 	 return 
     {
-        description: "plays BGM",
-        arguments: ["<music_id>"],
-        //suggestions: [global.roomlist],
-        //argumentDescriptions: ["set the target room"]
+        description: "plays MUSIC",
+        arguments: ["<music_id>", "[variant]"],
+        suggestions: [global.music_names],
+        argumentDescriptions: ["set the music","set the variant"]
     };
 }

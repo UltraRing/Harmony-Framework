@@ -2,7 +2,7 @@
 	zone_sel = 0;
 	act_sel = 0;
 	sound_sel = 0;
-	sound_arr = ds_map_keys_to_array(global.music_map);
+	sound_arr = ds_map_keys_to_array(global.music_list);
 	input_disable = false;
 	
 	printf("key for map 0");

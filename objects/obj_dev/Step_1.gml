@@ -195,20 +195,7 @@
 				// Play grabbed sound
 				sound_play(sfx_scoretally)
 				
-				// Pushes the object into the array, THIS is the actual object being added
-				array_push(object_list,instance_mouse_ind)
-				
-				// Grabs meta data for object
-				var meta_data = variable_instance_get_names(instance_near_mouse)
-				object_list_metadata[object_list_length] = {};
-				for(var i = 0; i < array_length(meta_data); ++i) {
-					object_list_metadata[object_list_length][$ meta_data[i]] = variable_instance_get(instance_near_mouse, meta_data[i]);
-				}
-				object_list_metadata[object_list_length].image_xscale = instance_near_mouse.image_xscale;
-				object_list_metadata[object_list_length].image_yscale = instance_near_mouse.image_yscale;
-				object_list_metadata[object_list_length].image_angle = instance_near_mouse.image_angle;
-				object_list_metadata[object_list_length].sprite_index = instance_near_mouse.sprite_index;
-				object_list_length++;
+				debug_add_instance(instance_near_mouse);
 				grabbed_data_anim = [instance_near_mouse.x,instance_near_mouse.y,60]
 			}
 			// if it doesn't work out, play this sound
