@@ -65,19 +65,40 @@ function debug_add_instance(instance)
 {
 	with(obj_dev)
 	{
-		// Pushes the object into the array, THIS is the actual object being added
-		array_push(object_list,instance.object_index)
+		// If there's an instance to reference off of, prefer reference over creating a new object.
+		if(instance_exists(instance))
+		{
+			array_push(object_list,instance.object_index)
 				
-		// Grabs meta data for object
-		var meta_data = variable_instance_get_names(instance)
-		object_list_metadata[object_list_length] = {};
-		for(var i = 0; i < array_length(meta_data); ++i) {
-			object_list_metadata[object_list_length][$ meta_data[i]] = variable_instance_get(instance, meta_data[i]);
+			// Grabs meta data for object
+			var meta_data = variable_instance_get_names(instance)
+			object_list_metadata[object_list_length] = {};
+			for(var i = 0; i < array_length(meta_data); ++i) {
+				object_list_metadata[object_list_length][$ meta_data[i]] = variable_instance_get(instance, meta_data[i]);
+			}
+			object_list_metadata[object_list_length].image_xscale = instance.image_xscale;
+			object_list_metadata[object_list_length].image_yscale = instance.image_yscale;
+			object_list_metadata[object_list_length].image_angle = instance.image_angle;
+			object_list_metadata[object_list_length].sprite_index = instance.sprite_index;
 		}
-		object_list_metadata[object_list_length].image_xscale = instance.image_xscale;
-		object_list_metadata[object_list_length].image_yscale = instance.image_yscale;
-		object_list_metadata[object_list_length].image_angle = instance.image_angle;
-		object_list_metadata[object_list_length].sprite_index = instance.sprite_index;
+		else
+		{
+			// Create a reference object if the object we want to add does not exist
+			var temp_obj = instance_create_depth(0,0,0,instance)
+			array_push(object_list,temp_obj.object_index)
+				
+			// Grabs meta data for object
+			var meta_data = variable_instance_get_names(temp_obj)
+			object_list_metadata[object_list_length] = {};
+			for(var i = 0; i < array_length(meta_data); ++i) {
+				object_list_metadata[object_list_length][$ meta_data[i]] = variable_instance_get(temp_obj, meta_data[i]);
+			}
+			object_list_metadata[object_list_length].image_xscale = temp_obj.image_xscale;
+			object_list_metadata[object_list_length].image_yscale = temp_obj.image_yscale;
+			object_list_metadata[object_list_length].image_angle = temp_obj.image_angle;
+			object_list_metadata[object_list_length].sprite_index = temp_obj.sprite_index;
+			instance_destroy(temp_obj);
+		}
 		object_list_length++;
 	}
 }

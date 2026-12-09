@@ -17,7 +17,11 @@ function meta_instance_create()
 
 function sh_debug_add_instance(args)
 {
-	debug_add_instance(asset_get_index(args[1]));
+	var asset_to_add = asset_get_index(args[1]);
+	if(!array_contains(obj_dev.object_list, asset_to_add))
+	debug_add_instance(asset_to_add);
+	else
+	return ("Object already in your list!!!")
 }
 
 function meta_debug_add_instance()
