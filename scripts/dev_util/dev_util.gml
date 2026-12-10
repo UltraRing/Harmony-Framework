@@ -107,15 +107,65 @@ function debug_add_instance(instance)
 /// @description						Function used for showing dev messages in-game
 /// @param {Real} variable				Variable data
 /// @param {Real} dev_id				Specific row to change(-1 for automatic | Max 31)
-function printd(variable, dev_id = -1) {
-	if(dev_id == -1) { 
-		array_push(obj_dev.dev_messages, string(variable));
-		obj_dev.dev_messages_length = max(obj_dev.dev_messages_length+1, 32);
-	}
-	else{
-		obj_dev.dev_messages[dev_id] = variable;
+function show_dev_message(variable, dev_id = -1) {
+	if(global.dev_mode)
+	{
+		if(dev_id == -1) { 
+			array_push(obj_dev.dev_messages, string(variable));
+			obj_dev.dev_messages_length = max(obj_dev.dev_messages_length+1, 32);
+		}
+		else{
+			obj_dev.dev_messages[dev_id] = variable;
+		}
 	}
 }
+
+/// @self								obj_dev_menu
+/// @description						Function used for recording values from other objects
+/// @param {Asset.GMObject} obj		The object to record
+/// @param {String} variable			Variable name(in string) to record
+/// @param {Real} dev_id				Specific row to change(Max 31)
+function show_record_message(obj, variable, dev_id) {
+	if(global.dev_mode)
+	{
+		if(dev_id >= 0)
+		{
+			if(ds_map_exists(obj_dev.dev_record, obj))
+			{
+				var old_ind = obj_dev.dev_record[? obj][1]
+				printd("",old_ind);
+				ds_map_delete(obj_dev.dev_record, obj);
+				obj_dev.dev_record_keys = ds_map_keys_to_array(obj_dev.dev_record);
+			}
+			ds_map_add(obj_dev.dev_record,obj,[variable,dev_id]);
+			obj_dev.dev_record_keys = ds_map_keys_to_array(obj_dev.dev_record);
+		}
+		
+	}
+}
+
+/// @self								obj_dev_menu
+/// @description						Function used for removing recorded values from other objects
+/// @param {Asset.GMObject} obj		The object to remove
+function show_remove_record_message(obj) {
+	if(global.dev_mode)
+	{
+		var old_ind = obj_dev.dev_record[? obj][1]
+		ds_map_delete(obj_dev.dev_record, obj);
+		obj_dev.dev_record_keys = ds_map_keys_to_array(obj_dev.dev_record);
+		
+		printd("",old_ind);
+	}
+}
+
+// Alias for Harmony's dev message
+#macro printd show_dev_message
+
+// Alias for Harmony's record message
+#macro printr show_record_message
+
+// Alias for Harmony's record removal
+#macro printdel_r show_remove_record_message
 
 // Alias for gamemaker's debug message
 #macro printf show_debug_message

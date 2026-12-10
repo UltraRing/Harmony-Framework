@@ -1,6 +1,6 @@
 // feather disable all
 // feather ignore all
-
+	
 if (saveHistory) {
 	if (!loadedSavedHistory) {
 		self._load_history();
@@ -317,6 +317,20 @@ if (!is_undefined(activeMouseArgType)) {
 		var instAtCursor = instance_position(mouse_x, mouse_y, all);
 		if (instAtCursor != noone) {
 			activeMouseArgValue = instAtCursor.object_index;
+		} else {
+			activeMouseArgValue = "";
+		}
+	} else if (activeMouseArgType == mouseArgumentType.instanceVar) {
+		var instAtCursor = instance_position(mouse_x, mouse_y, all);
+		if (instAtCursor != noone) {
+			activeMouseArgValue = variable_instance_get_names(instAtCursor);
+		} else {
+			activeMouseArgValue = "";
+		}
+	} else if (activeMouseArgType == mouseArgumentType.instanceIdStr) {
+		var instAtCursor = instance_position(mouse_x, mouse_y, all);
+		if (instAtCursor != noone) {
+			activeMouseArgValue = string_replace(instAtCursor,"ref instance ","");
 		} else {
 			activeMouseArgValue = "";
 		}

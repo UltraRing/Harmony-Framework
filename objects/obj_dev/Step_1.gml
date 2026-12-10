@@ -186,29 +186,55 @@
 	
 	// If the submenu is enabled, disable it when right-clicking
 	if(mouse_check_button_pressed(mb_right) && curr_submenu.enabled) curr_submenu.enabled = false;
-	// If we're not in debug mode, but we are in show player, and there's something near the mouse, do the following.
-	if(!debug && instance_mouse_ind != noone && show_player) {
-		// Begin copying object
-		if(mouse_check_button_pressed(mb_left)) {
-			// Checks to make sure that the object is not part of the debug list
-			if(!array_contains(object_list,instance_near_mouse) && instance_mouse_ind != obj_effect && instance_mouse_ind != obj_dust_effect && instance_mouse_ind != obj_monitor_icon && instance_mouse_ind != obj_debris && instance_mouse_ind != obj_player) {
-				// Play grabbed sound
-				sound_play(sfx_scoretally)
-				
-				debug_add_instance(instance_near_mouse);
-				grabbed_data_anim = [instance_near_mouse.x,instance_near_mouse.y,60]
+	if(show_player)
+	{
+		// Record dev message loop
+		for(var i = 0; i < array_length(dev_record_keys); ++i)
+		{
+			var curr_inst = dev_record_keys[i];
+			if(instance_exists(curr_inst))
+			{
+				var inst_name = string_replace(string(curr_inst.id),"ref instance ","");
+				var obj_ind = "(" + string_replace(string(curr_inst.object_index),"ref object ","") + ")"
+				var object_name = inst_name + obj_ind;
+				if(!dev_msg_conf.show_rec_instance_index)
+				object_name = object_name;
+				if(!dev_msg_conf.show_rec_object_index)
+				obj_name = inst_name
+				var get_variable = variable_instance_get(curr_inst.id,dev_record[? curr_inst][0]);
+				// If we get a boolean value, show as such
+				var obj_variable = is_bool(get_variable) ? (get_variable ? "TRUE" : "FALSE") : string(get_variable);
+				printd(object_name + " : " + obj_variable, dev_record[? curr_inst][1])
 			}
-			// if it doesn't work out, play this sound
-			else sound_play(sfx_boss_hit)
 		}
-				// If right clicking, 
-				if(mouse_check_button_pressed(mb_right)) {
-					instance_selected = instance_near_mouse;
-					curr_submenu.enabled = true;
-					curr_submenu.name = object_get_name(instance_selected.object_index)
-					curr_submenu.instance_keys = variable_instance_get_names(instance_selected)
-					curr_submenu.selected_instance_length = variable_instance_names_count(instance_selected)
+		// If we're not in debug mode, but we are in show player, and there's something near the mouse, do the following.
+		if(!debug && instance_mouse_ind != noone) 
+		{
+			// Begin copying object
+			if(mouse_check_button_pressed(mb_left)) 
+			{
+				// Checks to make sure that the object is not part of the debug list
+				if(!array_contains(object_list,instance_near_mouse) && instance_mouse_ind != obj_effect && instance_mouse_ind != obj_dust_effect && instance_mouse_ind != obj_monitor_icon && instance_mouse_ind != obj_debris && instance_mouse_ind != obj_player) 
+				{
+					// Play grabbed sound
+					sound_play(sfx_scoretally)
+				
+					debug_add_instance(instance_near_mouse);
+					grabbed_data_anim = [instance_near_mouse.x,instance_near_mouse.y,60]
 				}
+				// if it doesn't work out, play this sound
+				else sound_play(sfx_boss_hit)
+			}
+			// If right clicking, 
+			if(mouse_check_button_pressed(mb_right)) 
+			{
+				instance_selected = instance_near_mouse;
+				curr_submenu.enabled = true;
+				curr_submenu.name = object_get_name(instance_selected.object_index);
+				curr_submenu.instance_keys = variable_instance_get_names(instance_selected);
+				curr_submenu.selected_instance_length = variable_instance_names_count(instance_selected);
+			}
+		}
 	}
 	// If the object menu is enabled, update the variables within the menu
 	if(curr_submenu.enabled) {

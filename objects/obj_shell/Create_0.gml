@@ -65,7 +65,9 @@
 		guiX,
 		guiY,
 		instanceId,
-		objectId
+		objectId,
+		instanceVar,
+		instanceIdStr,
 	}
 	activeMouseArgType = undefined;
 	activeMouseArgValue = "";

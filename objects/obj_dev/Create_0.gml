@@ -112,6 +112,22 @@
 	// The amount of messages currently on screen
 	dev_messages_length = 0;
 	
+	// The map of debug recorders
+	// *note : mapped with the object it's recording
+	// 0 - variable string
+	// 1 - dev id
+	dev_record = ds_map_create();
+	// Keys for every part of the map
+	dev_record_keys = [];
+	
+	// A configuration for the dev messages(they got too big)
+	dev_msg_conf = 
+	{
+		show_rec_object_index : false,
+		show_rec_instance_index : true,
+		wrap_lines : false
+	};
+	
 	// For the player menu shader
 	graded_surf = surface_create(WINDOW_WIDTH * 2, WINDOW_HEIGHT * 2);
 	
