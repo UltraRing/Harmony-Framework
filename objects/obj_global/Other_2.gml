@@ -34,6 +34,9 @@
 	//Controlers for dev mode
 	if(global.dev_mode) 
 	{
+		// Load other things that don't necessarily involve the dev object
+		dev_init();
+		// Instance the controllers
 		instance_create_depth(0, 0, 0, obj_dev);
 		instance_create_depth(0, 0, 0, obj_shell);
 	}

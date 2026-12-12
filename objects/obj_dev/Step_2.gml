@@ -5,9 +5,21 @@
 	
 	//Show collision
 	if(layer_exists("CollisionTriggers")) layer_set_visible("CollisionTriggers", show_collision);
-	if(layer_exists(global.col_tile[0])) layer_set_visible(global.col_tile[0], show_collision);
-	if(layer_exists(global.col_tile[1])) layer_set_visible(global.col_tile[1], show_collision);
-	if(layer_exists(global.col_tile[2])) layer_set_visible(global.col_tile[2], obj_player.plane == 0 ? show_collision : false);
-	if(layer_exists(global.col_tile[3])) layer_set_visible(global.col_tile[3], obj_player.plane == 1 ? show_collision : false);
+	for(var i = 0; i < array_length(global.col_tile); ++i)
+	{
+		if(layer_exists(global.col_tile[i])) 
+		{
+			switch(i)
+			{
+				case 2:
+				case 3:
+					layer_set_visible(global.col_tile[i], obj_player.plane == i-2 ? show_collision : false)
+				break;
+				default:
+					layer_set_visible(global.col_tile[i], show_collision);
+				break;
+			}
+		}
+	}
 	
 	

@@ -59,6 +59,34 @@ function dev_menu_add_option_flag(name, variable)
 }
 
 /// @self								obj_dev
+/// @description						Function used to initialize all advanced functionality within the dev object
+function dev_init()
+{
+	global.object_index = asset_get_ids(asset_object);
+	for(var i = 0; i < array_length(global.object_index); ++i)
+	{
+		global.object_index_str[i] = string_replace(string(global.object_index[i]), "ref object ", "");
+	}
+	global.font_index = asset_get_ids(asset_font);
+	global.sprite_index = asset_get_ids(asset_sprite);
+	global.sound_index = asset_get_ids(asset_sound);
+	global.tile_index = asset_get_ids(asset_sound);
+	global.script_index = asset_get_ids(asset_script);
+	global.shader_index = asset_get_ids(asset_shader);
+	global.sequence_index = asset_get_ids(asset_sequence);
+	global.room_index = asset_get_ids(asset_room);
+	for(var i = 0; i < array_length(global.room_index); ++i)
+	{
+		global.room_ids[i] = asset_get_index(global.room_index[i]);
+		global.room_id_list[i] = string(global.room_ids[i]) + " - " + string(global.room_index[i]);
+	}
+	global.particle_index = asset_get_ids(asset_particlesystem);
+	global.animcurve_index = asset_get_ids(asset_animationcurve);
+	global.timeline_index = asset_get_ids(asset_timeline);
+	global.init_vars = variable_instance_get_names(global);
+}
+
+/// @self								obj_dev
 /// @description						Function used for adding an instance into the debug code
 /// @param {Asset.GMObject} instance	The instance to add
 function debug_add_instance(instance)

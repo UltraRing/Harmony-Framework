@@ -1,6 +1,7 @@
 // feather disable all
 // feather ignore all
-	
+if(!global.dev_mode)
+	instance_destroy();
 if (saveHistory) {
 	if (!loadedSavedHistory) {
 		self._load_history();

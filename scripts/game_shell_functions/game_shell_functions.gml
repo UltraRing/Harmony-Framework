@@ -271,6 +271,98 @@ function meta_setemeralds()
         description: "Set the emeralds currently collected",
         arguments: ["<amount>"],
         suggestions: [["ALL","NONE"]],
-        argumentDescriptions: []
+        argumentDescriptions: ["The amount of emeralds you want"]
+    };
+}
+
+function sh_instance_find(args)
+{
+	var arg1 = asset_get_index(args[1]);
+	var arg2 = real(args[2]);
+	if(arg1 == -1)
+		return "Object could not be found";
+	if(!is_real(arg2))
+		return "Number does not exist";
+	
+	
+	var inst = instance_find(arg1,arg2);
+	if(!variable_instance_exists(inst, "object_index"))
+		return "instance does not currently exist within scope";
+	
+	var return_str = string_replace(string(inst), "ref instance ","") + " - " + string_replace(string(inst.object_index), "ref object ", "");
+	return return_str;
+}
+
+function meta_instance_find(inst)
+{
+    return 
+    {
+        description: "Grab the instance ID of an object",
+        arguments: ["<object>", "<number>"],
+        suggestions: [global.object_index_str],
+        argumentDescriptions: ["The object to find the nth instance of", "The number of instance to find."]
+    };
+}
+
+function sh_instance_get_pos(args)
+{
+	var arg1 = handle_parse("ref instance " + string(args[1]));
+	if(!variable_instance_exists(arg1, "x"))
+		return "Instance has no X";
+	if(!variable_instance_exists(arg1, "y"))
+		return "Instance has no Y";
+	
+	return "X : " + string(arg1.x) + " / Y : " + string(arg1.y);
+}
+
+function meta_instance_get_pos(inst)
+{
+    return 
+    {
+        description: "Get the position of an instance",
+        arguments: ["<instance_id>"],
+        suggestions: [mouseArgumentType.instanceIdStr],
+        argumentDescriptions: ["The instance to grab the pos of"]
+    };
+}
+
+function sh_global(args)
+{
+	var arg2 = string_upper(string(args[2]));
+	var arg1 = string(args[1]);
+	
+	if(!variable_instance_exists(global, arg1))
+		return "Global variable out of scope";
+		
+	var return_str = "Executed successfully";
+	switch(arg2)
+	{
+		case "SET":
+			var arg3 = real(args[3]);
+			variable_instance_set(global,arg1,arg3);
+		break;
+		case "GET":
+			return_str = string(variable_instance_get(global,arg1));
+		break;
+		case "RUN":
+			var arguments = json_parse(args[3]);
+			return_str = string(script_execute_ext(variable_instance_get(global,arg1),arguments));
+		break;
+		default:
+			return_str = "This is not a function, please use either set, get, or run"
+		break;
+	}
+	
+	return return_str;
+}
+
+function meta_global(inst)
+{
+    return 
+    {
+        description: "Get or set a global variable",
+        arguments: ["<global variable>", "<get|set|run>", "[new value]"],
+        suggestions: [global.init_vars, ["get", "set", "run"]],
+        argumentDescriptions: ["The variable to see/modify", "What we will do with teh variable", "The value to change it to. *note : if running, use it as array []"]
     };
 }
