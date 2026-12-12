@@ -197,7 +197,7 @@
 			
 			// Draw circle around electric shield
 			if(shield == SHIELD.ELECTRIC)
-				draw_circle(x, y, 64, true);
+				draw_circle(floor(x), floor(y), 64, true);
         }
     }
 	

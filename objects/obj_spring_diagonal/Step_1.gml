@@ -9,7 +9,7 @@
 		//Player stuff
 		var player = instance_nearest(x, y, obj_player)
 		
-		if(!global.mania_spring && sign(player.y_speed) == sign(image_yscale))
+		if(!global.mania_spring && (sign(player.y_speed) == sign(image_yscale) || player.ground))
 		{
 			//Spring code
 			animator.animation_finished = false;

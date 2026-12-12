@@ -222,16 +222,16 @@ if (!isOpen) {
 	} else if (keyboard_string != "") {
 		var t = keyboard_string;
 		
-		// Weird bug I found on mac where you can type in arrow keys
+		// Weird bug I found on mac and linux where you can type in arrow keys
 		// This fixes it
-		if(os_type == os_macosx)
+		if(os_type == os_macosx || os_type == os_linux)
 		{
 			t = "";
 			for(var i = 1; i <= string_length(keyboard_string); ++i)
 			{
 				var curr_char = string_char_at(keyboard_string, i);
 				var char_code = ord(curr_char);
-				if(char_code == 9 || char_code >= 32 && (char_code < 57344 || char_code > 63743))
+				if((char_code == 9 && os_type == os_macosx) || char_code >= 32 && (char_code < 57344 || char_code > 63743))
 					t += curr_char;
 			}
 		}

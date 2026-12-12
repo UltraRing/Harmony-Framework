@@ -70,7 +70,7 @@ function dev_init()
 	global.font_index = asset_get_ids(asset_font);
 	global.sprite_index = asset_get_ids(asset_sprite);
 	global.sound_index = asset_get_ids(asset_sound);
-	global.tile_index = asset_get_ids(asset_sound);
+	global.tile_index = asset_get_ids(asset_tiles);
 	global.script_index = asset_get_ids(asset_script);
 	global.shader_index = asset_get_ids(asset_shader);
 	global.sequence_index = asset_get_ids(asset_sequence);
