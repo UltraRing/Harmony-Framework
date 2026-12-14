@@ -1,8 +1,9 @@
 function game_init_global_variables()
 {
 	//Game variables
-	global.process_objects = true;			//Flag that allows step event of every object to be processed
-	global.dev_mode = DEVMODE;					//Flag for developer mode, which allows you to use dev commands, don't forget to turn this off when releasing the game
+	global.process_objects = true;                 //Flag that allows step event of every object to be processed
+	global.dev_mode = DEVMODE;                     //Flag for developer mode, which allows you to use dev commands, don't forget to turn this off when releasing the game
+    global.GAME_FORCE_COLLISION_REBAKE = false;    //Flag that forces collisions to rebake upon startup if true
 	
 	//Character globals
 	global.character = CHAR_SONIC;			//Global value for the character
