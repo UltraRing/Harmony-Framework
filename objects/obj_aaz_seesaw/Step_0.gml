@@ -101,5 +101,5 @@
 	
 	// Crush the player
 	if(weightCollision == COLLISION.BOTTOM && player.ground)
-		player_hurt(0, K_DIE);	
+		player_hurt(0, KNOCKOUT.DIE);	
 	

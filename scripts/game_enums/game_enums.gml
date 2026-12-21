@@ -115,3 +115,15 @@
 		FAILED,
 		GOT_EMERALD,
 	}
+	
+	// Animal enum
+	enum ANIMAL
+	{
+		FLICKY,
+		POCKY,
+		CUCKY,
+		RICKY,
+		PECKY,
+		ROCKY,
+		PICKY,
+	}

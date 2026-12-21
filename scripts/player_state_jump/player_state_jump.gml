@@ -20,13 +20,13 @@ function player_state_jump(){
 	animation_play(animator, ANIM.ROLL);
 	
 	//Change animation speed
-	if(character != CHAR_TAILS)
+	if(character != CHAR.TAILS)
 	{
 		animation_set_duration(animator, jump_anim_speed);
 	}	
 	
 	//execute shield ability
-	if(press_action && character == CHAR_SONIC)
+	if(press_action && character == CHAR.SONIC)
 	{
 		// Create insta shield
 		if(global.use_insta_shield && !insta_shield_used && (shield == SHIELD.NONE || shield == SHIELD.NORMAL))
@@ -56,7 +56,7 @@ function player_state_jump(){
 	if(global.use_dropdash) 
 	{
 		//Add dropdash timer
-		if(character == CHAR_SONIC)
+		if(character == CHAR.SONIC)
 		{
 			if(press_action && dropdash_timer < 1 || hold_action && dropdash_timer != 0)
 			{
@@ -75,7 +75,7 @@ function player_state_jump(){
 	}
 	
 	//Trigger fly
-	if(press_action && character == CHAR_TAILS)
+	if(press_action && character == CHAR.TAILS)
 	{
 		tails_timer = 480;
 		y_accel = 0.03125;
@@ -84,7 +84,7 @@ function player_state_jump(){
 	}
 	
 	//Trigger the glide
-	if(character == CHAR_KNUX && press_action && y_speed > -jump_release)
+	if(character == CHAR.KNUX && press_action && y_speed > -jump_release)
 	{
 		control_lock = 4;
 		glide_speed = 4;

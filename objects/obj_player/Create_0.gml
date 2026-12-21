@@ -60,9 +60,9 @@
 	ground = true;						// Check used to check if player is on ground or not
 	debug = false;						// Check if player is in debug mode or not
 	on_object = false;					// Check for if player is on object
-	last_on_object = on_object;
-	on_object_count = 0;
-	on_terrain = false;
+	last_on_object = on_object;			// Check for the last object the player was on
+	on_object_count = 0;				// Check for the number of objects the player is on
+	on_terrain = false;					// Check if player is on terrain
 	touching_ceiling = false;			// Check if player is inside of a ceiling
 	underwater = false;					// Check if player is underwater or not
 	is_time_over = false;				// Check if player died from time over
@@ -78,7 +78,7 @@
 	disable_death = false;				// If true, disables the ability to die via pits or other means 
 	water_run = false;					// Flag used of player is water running
 	semi_solid_condition = false		// A condition flag used to see if semi solids can be collided with or not
-	speed_allow = true;
+	speed_allow = true;					// Flag used to allow the super form
 	
 	//Hitbox values:					   
 	hitbox_w = 9;						// Hitbox width variable
@@ -148,11 +148,9 @@
 	//Camera rolling offset unique to each character
 	camera_rolling_offset = [5, 1, 5];
 	
-	//the index for the players super form palette
+	// The index for the player's super form palette
 	super_color = 0;
-	super_palettes = [tex_pal_supersonic, tex_pal_supertails, tex_pal_superknux]
-	#macro SUPER_PALETTE_SIZE 16
-	#macro SUPER_PALETTE_LOOP 7
+	super_palettes = [tex_pal_supersonic, tex_pal_supertails, tex_pal_superknux];
 	
 	//Setup scripts
 	player_get_input();					//Setup player inputs
@@ -162,7 +160,8 @@
 	instance_create_depth(0, 0, 0, obj_camera);		//Create the camera object
 	
 	// Tails related setup
-	tails = {
+	tails = 
+	{
 		animator : new animator_create(),
 		visual_angle : 0,
 		visual_angle_final : 0,
@@ -178,7 +177,8 @@
 	recorder = new instance_recorder_init(60);
 	
 	// Recorder value pointers
-	rec_vals = {
+	rec_vals = 
+	{
 		xpos : instance_recorder_add(recorder, "x", id),
 		ypos : instance_recorder_add(recorder, "y", id),
 		sprite : instance_recorder_add(recorder, "animation_sprite", id.animator),
@@ -196,8 +196,6 @@
 		t_y : instance_recorder_add(recorder, "offset_y", id.tails),
 	}
 	
-	//Disable title card input
+	// Disable title card input
 	if(instance_exists(obj_titlecard)) 
-	{
 		input_disable = true;
-	}

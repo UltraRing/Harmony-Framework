@@ -1,3 +1,4 @@
+/// @description 
 	// Exiting the bonus stage
 	with(obj_bonus_exit)
 	{
@@ -16,12 +17,12 @@
 			other.exiting = true;
 			
 			// Store important player data
-			if (instance_exists(obj_player))
+			if(instance_exists(obj_player))
 			{
-				obj_player.input_disable = true
-				global.store_player_state.combinering = obj_player.combinering
-				global.store_player_state.shield = obj_player.shield
-				global.store_player_state.rings = global.rings
+				obj_player.input_disable = true;
+				global.store_player_state.combinering = obj_player.combinering;
+				global.store_player_state.shield = obj_player.shield;
+				global.store_player_state.rings = global.rings;
 			}
 		}
 	}

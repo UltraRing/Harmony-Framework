@@ -1,42 +1,55 @@
 /// @description Values
-	
 	//Object list values:
 	object_list = [obj_ring, obj_monitor, obj_spring_vertical, obj_spring_horizontal, obj_spring_diagonal, obj_spikes_vertical, obj_spikes_horizontal, obj_checkpoint, obj_battery_ring, obj_solid_object, obj_signpost, obj_capsule, obj_animal, obj_player];
 	object_list_length = array_length(object_list);
 	object_list_length_start = object_list_length;
+	
 	selection_fade_timer = 0;
-	object_list_metadata = []
-	for(var i = 0; i < object_list_length; ++i) {
-		object_list_metadata[i] = {image_xscale : 1, image_yscale : 1};
-	}
+	object_list_metadata = [];
+	
+	for(var i = 0; i < object_list_length; ++i)
+		object_list_metadata[i] = 
+		{
+			image_xscale : 1, 
+			image_yscale : 1
+		};
+	
 	// the index is the object that can be modified, attribute is the attribute to modify, and table is the attributes that can be modified within the entry
 	attribute_mod = ds_map_create();
+	
 	// Sets attributes for obj_monitor
-	attribute_mod[? obj_monitor] = {
+	attribute_mod[? obj_monitor] = 
+	{
 		attribute : "monitor_type", 
 		table : [MONITOR.RINGS, MONITOR.SHIELD, MONITOR.BUBBLE_SHIELD, MONITOR.ELECTRIC_SHIELD, MONITOR.FIRE_SHIELD, MONITOR.SPEED_SHOES, MONITOR.INVINCIBLE, MONITOR.EXTRA_LIFE, MONITOR.EGGMAN, MONITOR.COMBINE_RING],
 		sprite : [spr_monitor_icon_10ring, spr_monitor_icon_shield,spr_monitor_icon_bubble_shield,spr_monitor_icon_electric_shield,spr_monitor_icon_fire_shield,spr_monitor_icon_shoes,spr_monitor_icon_inv,spr_monitor_static,spr_monitor_icon_eggman,spr_monitor_icon_combine_ring],
 		offset : [0, -4],
 		names : ["10RING", "SHIELD", "BUBBLE", "ELEC", "FIRE", "SHOES", "INV", "1-UP", "EGGMAN", "COMBINE"]
 	};
+	
 	// Sets attributes for obj_spring_diagonal
-	attribute_mod[? obj_spring_diagonal] = {
+	attribute_mod[? obj_spring_diagonal] = 
+	{
 		attribute : "spring_type", 
 		table : ["Yellow", "Red"],
 		sprite : [spr_spring_diagonal_yellow,spr_spring_diagonal_red],
 		replace : true,
 		names : ["YELLOW", "RED"]
 	};
+	
 	// Sets attributes for obj_spring_vertical
-	attribute_mod[? obj_spring_vertical] = {
+	attribute_mod[? obj_spring_vertical] = 
+	{
 		attribute : "spring_type", 
 		table : ["Yellow", "Red"],
 		sprite : [spr_spring_vertical_yellow,spr_spring_vertical_red],
 		replace : true,
 		names : ["YELLOW", "RED"]
 	};
+	
 	// Sets attributes for obj_spring_horizontal
-	attribute_mod[? obj_spring_horizontal] = {
+	attribute_mod[? obj_spring_horizontal] = 
+	{
 		// The attribute to change(I really only expect 1 per object)
 		attribute : "spring_type",
 		// The different variables that can change within the defined attribute
@@ -54,22 +67,29 @@
 	// The current selected object within debug mode
 	object_select = 0;
 	object_select_dir = 0;
+	
 	// The current attribute selected(if the attribute applies)
 	attribute_select = 0;
 	debug = false;
+	
 	// Which direction the object is oriented before being placed
 	object_flip = [1,1];
 	
 	// Enable F9
 	show_collision = false;
+	
 	// Enable F8
 	show_hitbox = false;
+	
 	// Enable F7
 	show_player = false;
+	
 	// Enable F3
 	show_fps = false;
+	
 	// Enable F12
 	show_culling = false;
+	
 	// Start Shell
 	shell_open = false;
 	store_truefps = fps_real;
@@ -105,9 +125,8 @@
 	tiles_detected_length = 0;
 	
 	// Setting dev_messages variable to blank
-	for(var i = 0; i < 32; ++i) {
+	for(var i = 0; i < 32; ++i)
 		dev_messages[i] = "";	
-	}
 	
 	// The amount of messages currently on screen
 	dev_messages_length = 0;
@@ -117,6 +136,7 @@
 	// 0 - variable string
 	// 1 - dev id
 	dev_record = ds_map_create();
+	
 	// Keys for every part of the map
 	dev_record_keys = [];
 	
@@ -141,7 +161,8 @@
 	// This was removed since there was visibility issues.
 	// I keep the unused variables here for anyone who wants to try to recreate that original menu.
 	grabbed_data_anim = [0,0,0] // x, y, timer
-	curr_submenu = {
+	curr_submenu =
+	{
 		enabled : false,							// Unused enable flag for F7 menu
 		x_pos : 0,									// Unused X pos of F7 menu
 		y_pos : 0,									// Unused Y pos of F7 menu
@@ -151,7 +172,8 @@
 		instance_keys : [],							// The variables from the object
 		selected_instance_var : {},					// A struct of all the variables
 		selected_instance_length : 0				// The length of selected variables
-		}
+	}
+	
 	// Where the mouse had clicked(for scaling)
 	mouse_clicked_pos_x = 0
 	mouse_clicked_pos_y = 0

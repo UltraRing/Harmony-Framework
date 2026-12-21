@@ -6,7 +6,7 @@ function game_init_global_variables()
     global.GAME_FORCE_COLLISION_REBAKE = false;    //Flag that forces collisions to rebake upon startup if true
 	
 	//Character globals
-	global.character = CHAR_SONIC;			//Global value for the character
+	global.character = CHAR.SONIC;			//Global value for the character
 	
 	//Screen values
 	global.window_width  = GAME_WINDOW_WIDTH;				//Window's horizontal size

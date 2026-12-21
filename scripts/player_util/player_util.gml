@@ -20,7 +20,7 @@ function player_mode(force_mode = -1)
 /// @param {Real} [hazard_x]			The location of the hazard (The default is instance's x position)
 /// @param {Real} [hurt_type]			In what kind of way is the player getting hurt (The default is normal hurt)
 /// @param {Real} [player_id]			Which player object is being used (The default is the first player instance)
-function player_hurt(hazard_x = x, hurt_type = K_HURT, player_id = 0)
+function player_hurt(hazard_x = x, hurt_type = KNOCKOUT.HURT, player_id = 0)
 {
 	with(player_find(player_id))
 	{
@@ -35,12 +35,12 @@ function player_hurt(hazard_x = x, hurt_type = K_HURT, player_id = 0)
 			
 			switch(hurt_type)
 			{
-				case K_DIE:
+				case KNOCKOUT.DIE:
 					_player_kill();
 				break;
 				
-				case K_STUNNED:
-				case K_HURT:	
+				case KNOCKOUT.STUNNED:
+				case KNOCKOUT.HURT:	
 					//Get the hurt side
 					var side = sign(x - hazard_x) ? 1 : -1;
 				
@@ -53,7 +53,7 @@ function player_hurt(hazard_x = x, hurt_type = K_HURT, player_id = 0)
 					state = player_state_knockout;
 
 					// Unrelated to stunned behaviour [ordering of this matters a lot]
-					if(hurt_type == K_HURT)
+					if(hurt_type == KNOCKOUT.HURT)
 					{
 						//Remove the shield when player gets hurt
 						if(shield != SHIELD.NONE)
@@ -301,7 +301,7 @@ function _player_draw_after_images()
 		t_vangle = instance_recorder_get_value(recorder, rec_vals.t_angle, gap);
 		
 		// Render Tails' tails
-		if(character == CHAR_TAILS && t_visible)
+		if(character == CHAR.TAILS && t_visible)
 		{
 			var px = floor(xpos) + t_x * dcos(t_vangle) + t_y * dsin(t_vangle);
 			var py = floor(ypos) + t_y * dcos(t_vangle) - t_x * dsin(t_vangle);
@@ -353,9 +353,7 @@ function _player_react_solid(result)
 		{
 			// If player is going down the falls and hits an object, stop the player
 			if(o.ground && (o.mode == 1 || o.mode == 3))
-			{
 				o.ground_speed = 0;	
-			}
 			
 			// Land the player
 			if(!o.ground && side = COLLISION.TOP)
@@ -381,9 +379,7 @@ function _player_react_solid(result)
 			
 			// If player is going up the walls, then stop
 			if(o.ground && (o.mode == 1 || o.mode == 3))
-			{
 				o.ground_speed = 0;	
-			}
 		}
 
 	}
@@ -400,9 +396,7 @@ function _player_react_solid(result)
 		var spd = variable_instance_get(o, spdVal);
 			
 		if(side == COLLISION.LEFT && spd > 0 || side == COLLISION.RIGHT && spd < 0)
-		{
 			variable_instance_set(o, spdVal, 0);	
-		}
 					
 		if(o.ground)
 		{	
@@ -425,9 +419,7 @@ function _player_land_callback()
 	
 	// Stop rolling when landing
 	if(state == player_state_roll && !force_roll)
-	{
 		state = player_state_normal;	
-	}
 }
 
 /// @self								obj_player	
@@ -435,49 +427,56 @@ function _player_land_callback()
 /// @param {Bool} reposition			Should the player object get repositioned depending on the ground orentation if the hitbox size changes
 function _player_hitbox(reposition = false)
 {
-	//Get previous hitbox height
+	// Get previous hitbox height
 	var old_hitbox_h = hitbox_h;
 	
-	//Reset camera offset if player is not playing rolling animation
+	// Reset camera offset if player is not playing rolling animation
 	if(!animation_is_playing(animator, ANIM.ROLL)) 
-	{
 		obj_camera.roll_offset = 0;
-	}
 	
-	//Original hitbox values
+	// Original hitbox values
 	hitbox_w = hitbox_normal[global.character][0];
 	hitbox_h = hitbox_normal[global.character][1];
 	
-	//Roll hitboxes
+	// Roll hitboxes
 	if(animation_is_playing(animator, ANIM.ROLL) || animation_is_playing(animator, ANIM.DROPDASH) || state == player_state_jump)
 	{
-		//Change the camera offset for rolling
+		// Change the camera offset for rolling
 		if(ground)
 		{
 			obj_camera.roll_offset = camera_rolling_offset[global.character];
 		}
 		
-		//Change the hitbox for rolling animation
+		// Change the hitbox for rolling animation
 		hitbox_w = hitbox_rolling[global.character][0];
 		hitbox_h = hitbox_rolling[global.character][1];
 	}
 	
-	//Knuckles specific hitboxes
+	// Knuckles specific hitboxes
 	if(state == player_state_glide || state == player_state_knuxslide)
-	{
 		hitbox_h = 10;
-	}
 	
-	//Change floor position when jumping or when on ground
+	// Change floor position when jumping or when on ground
 	if(reposition)
 	{
 		x += (old_hitbox_h - hitbox_h) * x_dir;
 		y += (old_hitbox_h - hitbox_h) * y_dir;
 	}
 	
-	//Crouch hitbox offset
+	// Crouch hitbox offset
 	if(animation_is_playing(animator, ANIM.LOOKDOWN))
-	{
 		hitbox_top_offset = -hitbox_normal[global.character][1];
-	}
+}
+
+/// @self								obj_player	
+/// @description						An internal function that disables the super form and resets other related values
+function _player_super_disable()
+{
+	super = false;
+	speed_shoes = 0;
+	invincible_timer = 0;
+	invincible = false;
+	super_color = SUPER_PALETTE_LOOP;
+	player_animation_list();
+	animator_reset(animator);
 }

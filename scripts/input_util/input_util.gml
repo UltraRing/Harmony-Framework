@@ -1,6 +1,3 @@
-// Should be moved
-#macro GAMEPAD_AXIS_DEADZONE 0.5
-
 enum INPUT
 {
 	UP,
