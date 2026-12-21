@@ -33,9 +33,9 @@
 	animator = new animator_create();
 	
 	// Add the selector animations
-	animation_add(CHAR_SONIC, spr_hud_pause_mini_sonic, [60, 16], 1, true, true);
-	animation_add(CHAR_TAILS, spr_hud_pause_mini_tails, [60, 16], 1, true, true);
-	animation_add(CHAR_KNUX, spr_hud_pause_mini_knux, [60, 16], 1, true, true);
+	animation_add(CHAR.SONIC, spr_hud_pause_mini_sonic, [60, 16], 1, true, true);
+	animation_add(CHAR.TAILS, spr_hud_pause_mini_tails, [60, 16], 1, true, true);
+	animation_add(CHAR.KNUX, spr_hud_pause_mini_knux, [60, 16], 1, true, true);
 	
 	// Play the correct animation
 	var char = global.character;

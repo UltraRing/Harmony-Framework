@@ -4,7 +4,7 @@ function player_state_lookup(){
 	if(global.use_peelout) 
 	{
 		//Trigger peel out
-		if(press_action && ground && character == CHAR_SONIC)
+		if(press_action && ground && character == CHAR.SONIC)
 		{
 			sound_play(sfx_peelout_charge);
 			state = player_state_peelout

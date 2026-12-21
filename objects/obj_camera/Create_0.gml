@@ -52,9 +52,3 @@
 	target_left = 0;					//Target position for moving the left boundary
 	target_bottom = room_height;		//Target position for moving the bottom boundary
 	target_top = 0;						//Target position for moving the top boundary
-	
-	//Camera macros:
-	#macro CAM_NULL -1
-	#macro CAM_NORMAL 0
-	#macro CAM_RETURN 1
-	#macro CAM_RETURN_KNUCKLES 2

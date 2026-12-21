@@ -1,15 +1,17 @@
 /// @description Dev menu
 	game_set_speed(60, gamespeed_fps);
 	
+	// Create the dev menu if sheel isn't open
 	if(keyboard_check_pressed(vk_escape) && !instance_exists(obj_dev_menu) && !obj_shell.isOpen)
-	{
-		instance_create_depth(0, 0, -99999, obj_dev_menu)
-	}
+		instance_create_depth(0, 0, -99999, obj_dev_menu);
 	
-	//Destroy just in case
+	// Destroy just in case
 	if(!global.dev_mode) 
 		instance_destroy();
+	
+	// Decrement the fade timer
 	selection_fade_timer = max(selection_fade_timer-1, 0);
+	
 	//Go to level select
 	if(keyboard_check_pressed(ord("M")) && !obj_shell.isOpen)
 	{
@@ -18,81 +20,111 @@
 	}
 	
 	//Toggle debug mode
-	if(keyboard_check_pressed(vk_f5) && instance_exists(obj_shell)) obj_shell.isOpen = !obj_shell.isOpen;
+	if(keyboard_check_pressed(vk_f5) && instance_exists(obj_shell)) 
+		obj_shell.isOpen = !obj_shell.isOpen;
 	
 	if(!obj_shell.isOpen)
 	{
 		// Enter debug state
-		if(keyboard_check_pressed(vk_tab)) debug = !debug;
+		if(keyboard_check_pressed(vk_tab))
+			debug = !debug;
+		
 		// Toggle HUD render visibility
-		if(keyboard_check_pressed(ord("B")) && instance_exists(obj_hud)) obj_hud.render = !obj_hud.render;
+		if(keyboard_check_pressed(ord("B")) && instance_exists(obj_hud)) 
+			obj_hud.render = !obj_hud.render;
+		
 		// Toggle title card visibility
-		if(keyboard_check_pressed(ord("T"))) global.title_card = !global.title_card;
+		if(keyboard_check_pressed(ord("T"))) 
+			global.title_card = !global.title_card;
+			
 		// Toggle collision visibility
-		if(keyboard_check_pressed(vk_f9)) show_collision = !show_collision;
+		if(keyboard_check_pressed(vk_f9)) 
+			show_collision = !show_collision;
+		
 		// Toggle hitbox and tile collision visibility
-		if(keyboard_check_pressed(vk_f8)) show_hitbox = !show_hitbox;
+		if(keyboard_check_pressed(vk_f8)) 
+			show_hitbox = !show_hitbox;
+		
 		// Toggle FPS visibility
-		if(keyboard_check_pressed(vk_f3)) show_fps = !show_fps;
+		if(keyboard_check_pressed(vk_f3)) 
+			show_fps = !show_fps;
+		
 		// Toggle mute music
-		if(keyboard_check_pressed(ord("N"))) global.bgm_volume = (global.bgm_volume * -1) mod 2;
+		if(keyboard_check_pressed(ord("N"))) 
+			global.bgm_volume = (global.bgm_volume * -1) mod 2;
+		
 		// Toggle entity debug menu
-		if(keyboard_check_pressed(vk_f7)) show_player = !show_player;
+		if(keyboard_check_pressed(vk_f7))
+			show_player = !show_player;
+		
 		// Toggle culling visibility
-		if(keyboard_check_pressed(vk_f12)) show_culling = !show_culling;
+		if(keyboard_check_pressed(vk_f12)) 
+			show_culling = !show_culling;
+		
 		// Change window size
 		if(keyboard_check_pressed(vk_f4)) 
 		{
-			//Change the value and modulate it
+			// Change the value and modulate it
 			global.window_size = math_wrap(global.window_size + 1, 1, global.window_size_limit);
 			game_call_window_resize();
 		}
 		
 		// Restart level
-		if(keyboard_check_pressed(vk_f2)) 
+		if(keyboard_check_pressed(vk_f2))
 		{
 			fade_to_room(room, 5);
 			music_set_fade(FADE.OUT, 5);
 		}
 		
 		// Restart game
-		if(keyboard_check_pressed(vk_f1)) game_restart();
+		if(keyboard_check_pressed(vk_f1)) 
+			game_restart();
 		
-		// Change the player *note : if you have more than 3 characters, change the mod 3 to mod (number of characters)
+		// Change the player
 		if(keyboard_check_pressed(vk_f10))
 		{
-			global.character = (global.character + 1) mod 3;
+			// Change character index
+			global.character = (global.character + 1) mod CHAR.ALL;
+			
+			// Reset main player's animation list
 			with(obj_player)
 			{
 				player_animation_list();
 				animator_reset(animator);
-
 			}
-			with(obj_bss_controller) bss_setup_character();
+			
+			// Reset the special stage player's animation list
+			with(obj_bss_controller) 
+				bss_setup_character();
 		}
 		
 		// Slow the game down
-		if(keyboard_check(vk_f6)) game_set_speed(5, gamespeed_fps);
+		if(keyboard_check(vk_f6)) 
+			game_set_speed(5, gamespeed_fps);
+			
 		// Speed the game up
-		if(keyboard_check(vk_backspace)) game_set_speed(240, gamespeed_fps);
+		if(keyboard_check(vk_backspace)) 
+			game_set_speed(240, gamespeed_fps);
 	
-		//Stop if player doesn't exist
-		if(!instance_exists(obj_player)) exit;
+		// Stop if player doesn't exist
+		if(!instance_exists(obj_player)) 
+			exit;
 	
 		// Clear the act
-		if(keyboard_check_pressed(ord("V")) && !instance_exists(obj_act_clear)){
-			instance_create_layer(0, 0, "Utilities", obj_act_clear)
+		if(keyboard_check_pressed(ord("V")) && !instance_exists(obj_act_clear))
+		{
+			instance_create_layer(0, 0, "Utilities", obj_act_clear);
 			obj_level.act_transition = false;
 		}
 		
-		//Add rings
+		// Add rings
 		if(keyboard_check(ord("1")))
 		{
 			global.rings++;
 			sound_play(sfx_ring);
 		}
 		
-		//Give the player extra life
+		// Give the player extra life
 		if(keyboard_check_pressed(ord("2")))
 		{
 			global.life++;
@@ -101,16 +133,9 @@
 		
 		//Change shields
 		if(keyboard_check_pressed(ord("3")))
-		{
-			obj_player.shield++;
-			
-			if(obj_player.shield >= array_length(obj_player.shield_list))
-			{
-				obj_player.shield = -1;
-			}
-		}
+			obj_player.shield = math_wrap(obj_player.shield + 1, -1, array_length(obj_player.shield_list) - 1);
 		
-		//Give the player invincibility
+		// Give the player invincibility
 		if(keyboard_check_pressed(ord("4")))
 		{
 			obj_player.invincible = true;
@@ -118,7 +143,7 @@
 			music_play(MUSIC.INVINCIBLE, Jingle);
 		}
 		
-		//Give the player speed shoes
+		// Give the player speed shoes
 		if(keyboard_check_pressed(ord("5")))
 		{
 			obj_player.speed_shoes_flag = true;
@@ -126,26 +151,22 @@
 			music_play(MUSIC.SPEEDSHOES, Jingle);
 		}
 		
-		//Combine Rings
+		// Combine Rings
 		if(keyboard_check_pressed(ord("6")))
 		{
 			obj_player.combinering = 1;
 			sound_play(sfx_combinering);
 		}
 		
-		//Hurt the player
+		// Hurt the player
 		if(keyboard_check_pressed(ord("7")))
-		{
 			player_hurt(obj_player.x + obj_player.facing);
-		}
 		
-		//Kill the player
+		// Kill the player
 		if(keyboard_check_pressed(ord("8")))
-		{
-			player_hurt(0, K_DIE);
-		}
+			player_hurt(0, KNOCKOUT.DIE);
 		
-		//Toggle teleport
+		// Toggle teleport
 		if(keyboard_check_pressed(vk_space) && instance_exists(obj_debug_teleport))
 		{
 			var t = instance_find(obj_debug_teleport, teleport_id);
@@ -168,45 +189,50 @@
 			teleport_id %= instance_number(obj_debug_teleport);
 		}
 	}
-	//Stop if player doesn't exist
-	if(!instance_exists(obj_player)) exit;
 		
 	//Change player debug flag
 	obj_player.debug = debug;
 	
-	// Object grabber
-	
 	// Copies data from object nearest to the mouse
 	instance_near_mouse = instance_nearest(mouse_x,mouse_y,all)
-	var instance_mouse_ind = noone
+	var instance_mouse_ind = noone;
 	
 	// Check if the instance near the mouse is actually near the mouse
-	if !(abs(instance_near_mouse.x - mouse_x) < 32 && abs(instance_near_mouse.y - mouse_y) < 32) instance_near_mouse = noone;
-	else instance_mouse_ind = instance_near_mouse.object_index
+	if(!(abs(instance_near_mouse.x - mouse_x) < 32 && abs(instance_near_mouse.y - mouse_y) < 32))
+		instance_near_mouse = noone;
+	else 
+		instance_mouse_ind = instance_near_mouse.object_index;
 	
 	// If the submenu is enabled, disable it when right-clicking
-	if(mouse_check_button_pressed(mb_right) && curr_submenu.enabled) curr_submenu.enabled = false;
+	if(mouse_check_button_pressed(mb_right) && curr_submenu.enabled) 
+		curr_submenu.enabled = false;
+	
 	if(show_player)
 	{
 		// Record dev message loop
 		for(var i = 0; i < array_length(dev_record_keys); ++i)
 		{
 			var curr_inst = dev_record_keys[i];
+			
 			if(instance_exists(curr_inst))
 			{
 				var inst_name = string_replace(string(curr_inst.id),"ref instance ","");
 				var obj_ind = "(" + string_replace(string(curr_inst.object_index),"ref object ","") + ")"
 				var object_name = inst_name + obj_ind;
+				
 				if(!dev_msg_conf.show_rec_instance_index)
-				object_name = object_name;
+					object_name = object_name;
+				
 				if(!dev_msg_conf.show_rec_object_index)
-				obj_name = inst_name
+					obj_name = inst_name
+				
 				var get_variable = variable_instance_get(curr_inst.id,dev_record[? curr_inst][0]);
 				// If we get a boolean value, show as such
 				var obj_variable = is_bool(get_variable) ? (get_variable ? "TRUE" : "FALSE") : string(get_variable);
 				printd(object_name + " : " + obj_variable, dev_record[? curr_inst][1])
 			}
 		}
+		
 		// If we're not in debug mode, but we are in show player, and there's something near the mouse, do the following.
 		if(!debug && instance_mouse_ind != noone) 
 		{
@@ -223,9 +249,11 @@
 					grabbed_data_anim = [instance_near_mouse.x,instance_near_mouse.y,60]
 				}
 				// if it doesn't work out, play this sound
-				else sound_play(sfx_boss_hit)
+				else 
+					sound_play(sfx_boss_hit);
 			}
-			// If right clicking, 
+			
+			// If right clicking
 			if(mouse_check_button_pressed(mb_right)) 
 			{
 				instance_selected = instance_near_mouse;
@@ -236,42 +264,51 @@
 			}
 		}
 	}
+	
 	// If the object menu is enabled, update the variables within the menu
-	if(curr_submenu.enabled) {
-		if(instance_exists(instance_selected)) {
-			for(var i = 0; i < curr_submenu.selected_instance_length; ++i) {
+	if(curr_submenu.enabled) 
+	{
+		if(instance_exists(instance_selected)) 
+		{
+			for(var i = 0; i < curr_submenu.selected_instance_length; ++i) 
+			{
 				curr_submenu.selected_instance_var[$ curr_submenu.instance_keys[i]] = variable_instance_get(instance_selected,curr_submenu.instance_keys[i])
 			}
 		}
-		else curr_submenu.enabled = false;
+		else 
+			curr_submenu.enabled = false;
 	}
 	
-	//Disable not in debug mode
-	if(!debug) exit;
+	// Disable not in debug mode
+	if(!debug) 
+		exit;
 	
-	var c, cx, cy;
-	c = view_camera[view_current];
-	cx = camera_get_view_x(c);
-	cy = camera_get_view_y(c);
+	var c = view_camera[view_current];
+		cx = camera_get_view_x(c);
+		cy = camera_get_view_y(c);
 	
 	var curr_table = noone;
 	var obj_ind = object_list[object_select];
+	
 	if(ds_map_exists(attribute_mod,obj_ind))
-	{
 		curr_table = attribute_mod[? obj_ind].table;
-	}
 	
 	// Set variables for scale
-	var temp_x_scale = 0;
-	var temp_y_scale = 0;
-	if(mouse_check_button_pressed(mb_left)) {
+	var temp_x_scale = 0,
+		temp_y_scale = 0;
+	
+	if(mouse_check_button_pressed(mb_left)) 
+	{
 		mouse_clicked_pos_x = mouse_x
 		mouse_clicked_pos_y = mouse_y
 	}
-		cursor_x = mouse_x - cx;
-		cursor_y = mouse_y - cy;
-	var check_shift = keyboard_check(vk_lshift);
-	var mouse_wheel_v = mouse_wheel_up()-mouse_wheel_down();
+		
+	cursor_x = mouse_x - cx;
+	cursor_y = mouse_y - cy;
+	
+	var check_shift = keyboard_check(vk_lshift),
+		mouse_wheel_v = mouse_wheel_up() - mouse_wheel_down();
+	
 	if(check_shift) 
 	{
 		// Change scale of object
@@ -286,7 +323,8 @@
 			object_select_dir = 0;
 		}
 	}
-	else {
+	else 
+	{
 		//The scroll!
 		if(mouse_wheel_v != 0)
 		{
@@ -297,9 +335,8 @@
 		}
 	}
 	
-	//Repeat
-	if(object_select < 0) object_select = array_length(object_list) - 1;
-	if(object_select > array_length(object_list) - 1) object_select = 0;
+	// Update object selection
+	object_select = math_wrap(object_select, -1, array_length(object_list) - 1);
 	
 	//Spawn the object
 	if((mouse_check_button_pressed(mb_left) && !keyboard_check(vk_lshift)) || (mouse_check_button_released(mb_left) && keyboard_check(vk_lshift)))

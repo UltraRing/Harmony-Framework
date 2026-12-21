@@ -54,7 +54,7 @@ function player_state_normal()
 				switch(character)
 				{
 					//Tails has different running animation duration
-					case CHAR_TAILS: 
+					case CHAR.TAILS: 
 						animation_set_duration(animator, 1); 
 					break;
 				
@@ -75,21 +75,21 @@ function player_state_normal()
 		//Idle animations
 		switch(character)
 		{
-			case CHAR_SONIC:
+			case CHAR.SONIC:
 				if(idle_timer > 160)
 				{
 					anim = ANIM.WAIT;	
 				}
 			break;
 		
-			case CHAR_TAILS:
+			case CHAR.TAILS:
 				if(idle_timer > 240)
 				{
 					anim = ANIM.WAIT;
 				}
 			break;
 		
-			case CHAR_KNUX:
+			case CHAR.KNUX:
 				if(idle_timer > 160)
 				{
 					anim = ANIM.WAIT;	

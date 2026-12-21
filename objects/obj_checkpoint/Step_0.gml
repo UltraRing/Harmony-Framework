@@ -8,7 +8,7 @@
 		//Trigger the checkpoint
 		triggered = true;
 		
-		if global.rings >= MIN_BONUS_STAGE
+		if(global.rings >= MIN_BONUS_STAGE)
 		{
 			showing_stars = true
 			star_type = 4

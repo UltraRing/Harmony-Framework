@@ -2,7 +2,7 @@ function player_state_roll(){
 	
 	//Change animation and speed
 	animation_play(animator, ANIM.ROLL);
-	if(ground && character != CHAR_TAILS)
+	if(ground && character != CHAR.TAILS)
 	{
 		animation_set_duration(animator, floor(max(0, 4-abs(ground_speed))));
 	}

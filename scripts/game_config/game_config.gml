@@ -1,5 +1,4 @@
-	// This is where you configure Harmony Framework
-	
+// This is where you configure Harmony Framework
 	// Game's default resolution
 	#macro GAME_WINDOW_WIDTH 426
 	#macro GAME_WINDOW_HEIGHT 240
@@ -16,9 +15,6 @@
 	
 	// This macro is used to divide player's movement for step collision variable, the lower the number the more precise collision is along with execution time
 	#macro PLAYER_STEPS_AMOUNT 14
-	
-	// Configuration for insta shield's hitbox size for all four sides
-	#macro INSTA_SHIELD_BOX_SIZE 24
 	
 	// Configuration for water flashing color
 	#macro WATER_FLASH_COLOR #e0e0e0

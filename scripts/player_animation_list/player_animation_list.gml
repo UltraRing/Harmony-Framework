@@ -49,7 +49,7 @@ function player_animation_list()
 	
 	switch(global.character)
 	{
-		case CHAR_SONIC:
+		case CHAR.SONIC:
 		if (!super) 
 		{
 			animation_add(ANIM.STAND, spr_sonic_idle, 0.2)
@@ -93,7 +93,7 @@ function player_animation_list()
 		animation_add(ANIM.DROPDASH, spr_sonic_dropdash, 0.5, 1, true, false);
 		break;
 		
-		case CHAR_TAILS:
+		case CHAR.TAILS:
 		animation_add(ANIM.STAND, spr_tails_idle, [60, 6], 0, true, true);
 		animation_add(ANIM.WAIT, spr_tails_wait, [80, 10], 0, true, true);
 		animation_add(ANIM.WALK, spr_tails_walk, 3, 0, true, true);
@@ -126,7 +126,7 @@ function player_animation_list()
 		animation_add(ANIM.TAILS_ROLL, spr_tails_tail_roll, 0.25, 0, true, false);
 		break;
 		
-		case CHAR_KNUX:
+		case CHAR.KNUX:
 		animation_add(ANIM.STAND, spr_knuckles_idle, 0.2, 0, true, false);
 		animation_add(ANIM.WAIT, spr_knuckles_wait, [60, 12], 2, true, true);
 		animation_add(ANIM.WALK, spr_knuckles_walk, 3, 0, true, true);

@@ -896,19 +896,19 @@ function bss_setup_character()
 	var _stand, _walk, _roll, _tail;
 	switch (global.character)
 	{
-		case CHAR_TAILS:
+		case CHAR.TAILS:
 			_stand = spr_bss_tails_stand;
 			_walk  = spr_bss_tails_walk;
 			_roll  = spr_bss_tails_roll;
 			_tail  = spr_bss_tails_tail;
 			break;
-		case CHAR_KNUX:
+		case CHAR.KNUX:
 			_stand = spr_bss_knuckles_stand;
 			_walk  = spr_bss_knuckles_walk;
 			_roll  = spr_bss_knuckles_roll;
 			_tail  = noone;
 			break;
-		case CHAR_SONIC:
+		case CHAR.SONIC:
 		default:
 			_stand = spr_bss_sonic_stand;
 			_walk  = spr_bss_sonic_walk;

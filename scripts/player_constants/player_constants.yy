@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"player_macros",
+  "%Name":"player_constants",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"player_macros",
+  "name":"player_constants",
   "parent":{
     "name":"Player Scripts",
     "path":"folders/Scripts/Player Scripts.yy",

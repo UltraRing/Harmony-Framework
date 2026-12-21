@@ -1,8 +1,3 @@
-//Bump when _game_calculate_height's algorithm or the cache JSON shape changes.
-#macro COLLISION_CACHE_VERSION 0
-#macro COLLISION_CACHE_KEY "‎‎HARMONY_FRAMEWORK"
-
-
 function game_init_collision()
 {
 	// Initilize tile arrays
@@ -16,8 +11,8 @@ function game_init_collision()
 }
 
 
-function game_calculate_heights(array){
-	
+function game_calculate_heights(array)
+{
 	// Get the old sprite mask
 	var oldMask = mask_index;
 	

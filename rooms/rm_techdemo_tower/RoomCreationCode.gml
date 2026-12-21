@@ -13,7 +13,7 @@
 		act_transition = false;
 		
 		//Animal array
-		animal = [A_FLICKY, A_CUCKY, A_RICKY];
+		animal = [ANIMAL.FLICKY, ANIMAL.CUCKY, ANIMAL.RICKY];
 		
 		//Next level
 		next_level = room;
