@@ -7,7 +7,7 @@
 	//Create the new animator
 	animator = new animator_create();
 
-	animation_add(0, spr_crumple_spring, 0.6, 0, false);
+	animation_add(0, spr_crumple_spring, 0.25, 0, false);
 	spring_power = 16;
 	
 	//Play the first animation

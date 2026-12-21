@@ -1,5 +1,6 @@
 function game_init_music_list()
 {
+	global.music_list = [];
 	global.music_map = ds_map_create();
 	
 	// Menu background music:
@@ -23,6 +24,18 @@ function game_init_music_list()
 	music_add(MUSIC.SPEEDSHOES, j_speedshoe, 0.00, 0.00, false);
 	music_add(MUSIC.ACT_CLEAR, j_zone_complete, 0.00, 0.00, false);
 	music_add(MUSIC.SUPER, j_super, 0.565);
+	
+	// Add music to debug menu list
+	if(global.dev_mode)
+	{
+		global.music_names = [];
+		var search_keys = ds_map_keys_to_array(global.music_map);
+		for(var i = 0; i < ds_map_size(global.music_map); ++i)
+		{
+			var curr_mus = global.music_map[? search_keys[i]];
+			global.music_names[i] = string_replace(string(search_keys[i]), "ref sound ", "");
+		}
+	}
 }
 
 	//Setup enum for music ID

@@ -1,8 +1,8 @@
 /// @description Script	
+	
 	timer++;
 	
 	animator_update(animator);
-	
 	switch(state)
 	{
 		case PAUSE_STATE.TRANSITION_IN:

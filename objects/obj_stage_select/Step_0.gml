@@ -62,6 +62,6 @@
 		//Play the sound
 		if((input_press(INPUT.START) || input_press(INPUT.A)) && !input_disable)
 		{
-			music_play(sound_arr[sound_sel], 0);	
+			music_play(sound_sel, 0);	
 		}
 	}

@@ -54,5 +54,5 @@
 		bg.visible = global.store_background_visibility[$ name];
 	}
 	
-	show_debug_message(global.store_background_visibility);
+	printf(global.store_background_visibility);
 	

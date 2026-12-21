@@ -17,7 +17,7 @@
 	var layers_size = array_length(target_tile_layers)
 	
 	if layers_size == 0 {
-		show_debug_message("WARNING! No Tile Layers found... Should have at least one.")	
+		printf("WARNING! No Tile Layers found... Should have at least one.")	
 		return
 	}
 	

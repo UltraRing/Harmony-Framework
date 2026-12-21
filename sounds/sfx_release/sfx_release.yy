@@ -9,8 +9,13 @@
   "channelFormat":1,
   "compression":1,
   "compressionQuality":4,
+  "ConfigValues":{
+    "Dev":{
+      "audioGroupId":"{ \"name\":\"audiogroup_default\", \"path\":\"audiogroups/audiogroup_default\" }",
+    },
+  },
   "conversionMode":0,
-  "duration":1.4151248,
+  "duration":1.4317234,
   "exportDir":"",
   "name":"sfx_release",
   "parent":{

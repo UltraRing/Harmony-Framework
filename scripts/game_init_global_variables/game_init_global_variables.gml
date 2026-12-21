@@ -1,8 +1,9 @@
 function game_init_global_variables()
 {
 	//Game variables
-	global.process_objects = true;			//Flag that allows step event of every object to be processed
-	global.dev_mode = DEVMODE;					//Flag for developer mode, which allows you to use dev commands, don't forget to turn this off when releasing the game
+	global.process_objects = true;                 //Flag that allows step event of every object to be processed
+	global.dev_mode = DEVMODE;                     //Flag for developer mode, which allows you to use dev commands, don't forget to turn this off when releasing the game
+    global.GAME_FORCE_COLLISION_REBAKE = false;    //Flag that forces collisions to rebake upon startup if true
 	
 	//Character globals
 	global.character = CHAR_SONIC;			//Global value for the character
@@ -72,11 +73,13 @@ function game_init_global_variables()
 	global.use_battery_rings = false;		// If this is disabled, destroying enemies will spawn flickies instead
 	global.chaotix_dust_effect = false;		// Flag that disables classic spindash/skid dust effect
 	global.chaotix_monitors = false;		// Changes monitor icons to be like chaotix, monitor icon spins and it turns into dust
+	global.mania_spring = false;			// Changes spring behavior to work like mania, which doesn't move the player into the spring. false = Megadrive, true = Mania
 	global.camera_type = 1;					// Vertical camera scrolling type, 0 = Megadrive, 1 = Mania
 	global.knux_camera_smooth = false;		// Flag for using smooth ledge climb camera movement
 	global.water_running_effect = 0;		// 0 for the hydrocity effect, 1 for repeating splashes
 	global.no_skid_state = true;			// makes skidding work closer to the genesis games, instead of a seperate state
 	global.super_button = INPUT.C			// This defines which input will be used for super transformation
+	global.debug_collision = true			// For performance reasons, this option is here for collision debug
 	
 	global.draw_state_holder = 
 	{

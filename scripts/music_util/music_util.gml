@@ -124,13 +124,20 @@ function music_update()
 /// @param {Bool} [loop]				Flag for music looping (By default it's on)
 function music_add(music_id, sound_id, loop_start = 0.00, loop_end = 0.00, loop = true)
 {
-	if !ds_map_exists(global.music_map, music_id)
+	if (!array_contains(global.music_list, music_id))
 	{
-		ds_map_add(global.music_map, music_id, array_create(4))	
-		global.music_map[? music_id][0] = sound_id
-		global.music_map[? music_id][1] = loop_start
-		global.music_map[? music_id][2] = loop_end
-		global.music_map[? music_id][3] = loop
+		// For loading music via ID
+		global.music_list[music_id][0] = sound_id
+		global.music_list[music_id][1] = loop_start
+		global.music_list[music_id][2] = loop_end
+		global.music_list[music_id][3] = loop
+		
+		
+		// For loading music via an asset
+		if(!is_array(global.music_map[? sound_id]))
+			ds_map_add(global.music_map, sound_id, array_create(1,music_id))
+		else
+			array_push(global.music_map[? sound_id],music_id);
 	} 
 }
 
@@ -184,10 +191,15 @@ function music_reset_fade()
 
 /// @self								
 /// @description						Function that plays music on a set channel
-/// @param {Real} music_id				Key or ID of a music that will get played from the list
+/// @param {Real|Asset.GMSound} music_id	Key or ID of a music that will get played from the list
 /// @param {Real} [channel]				On which channel music will be played at (The default is the first channel)
-function music_play(music_id, channel = 0)
+/// @param {Real} [variant]				If you've loaded a track via Asset.GMSound, use this to distinguish the variant
+function music_play(music_id, channel = 0, variant = 0)
 {
+	var m_id = music_id;
+	// Check if we're requesting from the enum
+	if(is_handle(m_id))
+		m_id = global.music_map[? m_id][variant];
 	//Get the sound object
 	with(obj_global)
 	{
@@ -201,15 +213,15 @@ function music_play(music_id, channel = 0)
 		music.playing[Jingle] = noone;
 		
 		//Set the loop points
-		music.loop_start[channel] = global.music_map[? music_id][1];
-		music.loop_end[channel] = global.music_map[? music_id][2];
+		music.loop_start[channel] = global.music_list[m_id][1];
+		music.loop_end[channel] = global.music_list[m_id][2];
 		
 		// Channel volume
 		var vol = global.bgm_volume * music.fade_multiplier[channel] * music.general_fade_multiplier;
 		
 		//Play the sound
-		music.play_data[channel] = audio_get_name(global.music_map[? music_id][0]);
-		music.playing[channel] = audio_play_sound(global.music_map[? music_id][0], 0, global.music_map[? music_id][3], vol);
+		music.play_data[channel] = audio_get_name(global.music_list[m_id][0]);
+		music.playing[channel] = audio_play_sound(global.music_list[m_id][0], 0, global.music_list[m_id][3], vol);
 	}
 }
 

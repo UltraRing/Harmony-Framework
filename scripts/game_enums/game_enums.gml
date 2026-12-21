@@ -2,7 +2,8 @@
 	enum PLANE
 	{
 		A,
-		B
+		B,
+        ALL
 	}
 	
 	// Side of a collision hitbox

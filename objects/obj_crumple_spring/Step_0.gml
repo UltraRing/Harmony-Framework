@@ -16,7 +16,9 @@
 			//Spring code
 			animator.animation_finished = false;
 			triggered = true;
-			sound_play(sfx_spring);
+			
+			//skip the first, idle frame to have the animation start immediatly
+			animation_set_frame(animator, 1);
 			
 			//Player stuff
 			var player = instance_nearest(x, y, obj_player)
@@ -27,6 +29,10 @@
 				y_speed = -other.spring_power;
 				ground = false;
 			}
+			if(global.mania_spring == false)
+				player.y += 8;
+
+			sound_play(sfx_spring);
 		}
 		
 		//Stop the animation

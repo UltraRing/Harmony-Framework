@@ -64,4 +64,9 @@
 	if(zone_sel == zone_arr) effect_set_palette(tex_pal_textselect, 1);
 	draw_text((global.window_width / 2)-128, (global.window_height/2) + 64+24, "SOUND TEST: ");
 	draw_text((global.window_width / 2)+ 96-16, (global.window_height/2) +64+24, (sound_sel > 9 ? "" : "0") + string(sound_sel));
+	
+	//Draw current music's name
+	draw_set_font(global.font_small);
+	var curr_name = string_upper(string_replace(string(global.music_list[sound_sel][0]),"ref sound ",""));
+	draw_text((global.window_width / 2)-128,(global.window_height/2) +64+36, curr_name);
 	shader_reset();

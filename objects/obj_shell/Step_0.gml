@@ -1,6 +1,7 @@
 // feather disable all
 // feather ignore all
-
+if(!global.dev_mode)
+	instance_destroy();
 if (saveHistory) {
 	if (!loadedSavedHistory) {
 		self._load_history();
@@ -214,10 +215,26 @@ if (!isOpen) {
 				self._calculate_scroll_from_suggestion_index()
 			}
 		}
+	// Enable/Disable insert mode
 	} else if (keyboard_check_pressed(vk_insert)) {
 		insertMode = !insertMode;
+	// Handle Typing
 	} else if (keyboard_string != "") {
 		var t = keyboard_string;
+		
+		// Weird bug I found on mac and linux where you can type in arrow keys
+		// This fixes it
+		if(os_type == os_macosx || os_type == os_linux)
+		{
+			t = "";
+			for(var i = 1; i <= string_length(keyboard_string); ++i)
+			{
+				var curr_char = string_char_at(keyboard_string, i);
+				var char_code = ord(curr_char);
+				if((char_code == 9 && os_type == os_macosx) || char_code >= 32 && (char_code < 57344 || char_code > 63743))
+					t += curr_char;
+			}
+		}
 		if (!insertMode) { consoleString = string_delete(consoleString, cursorPos, string_length(t)); }
 		consoleString = string_insert(t, consoleString, cursorPos);
 		cursorPos += string_length(t);
@@ -301,6 +318,20 @@ if (!is_undefined(activeMouseArgType)) {
 		var instAtCursor = instance_position(mouse_x, mouse_y, all);
 		if (instAtCursor != noone) {
 			activeMouseArgValue = instAtCursor.object_index;
+		} else {
+			activeMouseArgValue = "";
+		}
+	} else if (activeMouseArgType == mouseArgumentType.instanceVar) {
+		var instAtCursor = instance_position(mouse_x, mouse_y, all);
+		if (instAtCursor != noone) {
+			activeMouseArgValue = variable_instance_get_names(instAtCursor);
+		} else {
+			activeMouseArgValue = "";
+		}
+	} else if (activeMouseArgType == mouseArgumentType.instanceIdStr) {
+		var instAtCursor = instance_position(mouse_x, mouse_y, all);
+		if (instAtCursor != noone) {
+			activeMouseArgValue = string_replace(instAtCursor,"ref instance ","");
 		} else {
 			activeMouseArgValue = "";
 		}

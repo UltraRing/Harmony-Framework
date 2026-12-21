@@ -6,10 +6,16 @@
 		//Trigger the window event
 		game_call_window_resize();
 		
+		if(!instance_exists(obj_pause))
 		global.process_objects = true;
 		instance_destroy();
 	}
 	
+	// Destroy puase menu when enabled
+	if(instance_exists(obj_pause))
+	{
+		instance_destroy(obj_pause);
+	}
 	//Cool down the exit timer
 	cool_down = max(cool_down - 1, 0);
 	

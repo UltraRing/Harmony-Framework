@@ -5,50 +5,56 @@
 /// @param {Real} [mode]					On which orentation collision will get tested on (The default is floor)
 /// @param {Real} [plane]					On which plane can collision get tested on (The default is "Plane A")						
 /// @param {Bool} [semi_solid]				Can it collide with semi solid tiles (By default it can't)
+/// @param {Bool} [return_layer]			Wether or not it should return the layer it got the distance from, as well as the distance value. (By default, it's false. Returns:[distance, layer])
 /// @return {Real}
-function collision_get_distance(px, py, mode = COLLISION_MODE.FLOOR, plane = PLANE.A, semi_solid = false)
+function collision_get_distance(px, py, mode = COLLISION_MODE.FLOOR, plane = PLANE.A, semi_solid = false, return_layer = false)
 {
     px = floor(px);
     py = floor(py);
-
+    
+    var _layers = _collision_layer_list(plane, semi_solid);
+    var _layer_count = array_length(_layers);
     var best_h = 9999;
-
-    for (var i = 0; i < array_length(global.col_tile); i++)
+	
+	var best_l = ""
+    for (var i = 0; i < _layer_count; i++)
     {
-        var l = global.col_tile[i];
+        var l = _layers[i];
 		
 		
-        if ((!semi_solid && l == "CollisionSemi") ||  (plane != PLANE.A && l == "CollisionA") ||  (plane != PLANE.B && l == "CollisionB"))
+        if ((!semi_solid && l == "CollisionSemi") ||  ((plane != PLANE.A && plane != PLANE.ALL) && l == "CollisionA") ||  ((plane != PLANE.B && plane != PLANE.ALL) && l == "CollisionB"))
         {
             continue;
         }
-
+        
         var h;
-
+        
         switch (mode)
         {
             case COLLISION_MODE.FLOOR:
-                h = _tile_get_height(px, py, l);
+                h = _tile_get_height(px + layer_get_x(l), py - layer_get_y(l), l);
             break;
-
+            
             case COLLISION_MODE.LEFT_WALL:
-                h = _tile_get_width(px, py, l);
+                h = _tile_get_width(px + layer_get_x(l), py - layer_get_y(l), l);
             break;
-
+            
             case COLLISION_MODE.CEILING:
-                h = _tile_get_height(px, py - 1, l, true);
+                h = _tile_get_height(px + layer_get_x(l), py - layer_get_y(l) - 1, l, true);
             break;
-
+            
             case COLLISION_MODE.RIGHT_WALL:
-                h = _tile_get_width(px - 1, py, l, true);
+                h = _tile_get_width(px + layer_get_x(l) - 1, py - layer_get_y(l), l, true);
             break;
         }
-
-        if (h < best_h)
+        
+        if (h < best_h) {
             best_h = h;
+			best_l = l;
+		}
     }
-
-    return best_h;
+    
+    return (return_layer)? [best_h, best_l] : best_h;
 }
 
 /// @self						
@@ -108,13 +114,15 @@ function collision_get_angle(px, py, mode = COLLISION_MODE.FLOOR, plane = PLANE.
 /// @param {Real} [mode]					On which orentation collision will get tested on (The default is floor)
 /// @param {Real} [plane]					On which plane can collision get tested on (The default is "Plane A")						
 /// @param {Bool} [semi_solid]				Can it collide with semi solid tiles (By default it can't)
+/// @param {Real} [y_offset]				Set verticle offset from player's position (By default it's 0)
 /// @return {Real}
-function collision_active_sensor(radius_x, radius_y, mode = COLLISION_MODE.FLOOR, plane = PLANE.A, semi_solid = false)
+function collision_active_sensor(radius_x, radius_y, mode = COLLISION_MODE.FLOOR, plane = PLANE.A, semi_solid = false, y_offset = 0)
 {
 	// Default struct
 	var colResult = {
 		height : 0,
-		angle : 0
+		angle : 0,
+		l : ""
 	}
 	
 	//Change direction
@@ -123,40 +131,43 @@ function collision_active_sensor(radius_x, radius_y, mode = COLLISION_MODE.FLOOR
 	
 	// Get the correct point position
 	var pxL = x - radius_x * y_dir + radius_y * x_dir;
-	var pyL = y + radius_y * y_dir - radius_x * -x_dir;
+	var pyL = y - y_offset + radius_y * y_dir - radius_x * -x_dir;
 	
 	var pxM = x + 0 * y_dir + radius_y * x_dir;
-	var pyM = y + radius_y * y_dir + 0 * -x_dir;
+	var pyM = y - y_offset + radius_y * y_dir + 0 * -x_dir;
 	
 	var pxR = x + radius_x * y_dir + radius_y * x_dir;
-	var pyR = y + radius_y * y_dir + radius_x * -x_dir;
+	var pyR = y - y_offset + radius_y * y_dir + radius_x * -x_dir;
 	
 	// Get all of 3 sensors
-	var heightL = collision_get_distance(pxL, pyL, mode, plane, semi_solid);
-	var heightM = collision_get_distance(pxM, pyM, mode, plane, semi_solid);
-	var heightR = collision_get_distance(pxR, pyR, mode, plane, semi_solid);
-	
+	var heightL = collision_get_distance(pxL, pyL, mode, plane, semi_solid, true);
+	var heightM = collision_get_distance(pxM, pyM, mode, plane, semi_solid, true);
+	var heightR = collision_get_distance(pxR, pyR, mode, plane, semi_solid, true);
+
 	// Default to the left sensor
-	colResult.height = heightL;
+	colResult.height = heightL[0];
 	colResult.angle = collision_get_angle(pxL, pyL, mode, plane);
+	colResult.l = heightL[1]
 	
 	// Set the result to the middle sensor
-	if(heightM < colResult.height)
+	if(heightM[0] < colResult.height)
 	{
-		colResult.height = heightM;
+		colResult.height = heightM[0];
 		colResult.angle = collision_get_angle(pxM, pyM, mode, plane);
+		colResult.l = heightM[1]
 	}
 	
 	// Set the result to the right sensor
-	if(heightR < colResult.height)
+	if(heightR[0] < colResult.height)
 	{
-		colResult.height = heightR;
+		colResult.height = heightR[0];
 		colResult.angle = collision_get_angle(pxR, pyR, mode, plane);
+		colResult.l = heightR[1]
 	}
 	
 	// Make angle flat if the results of the height are also flat
-	if(colResult.height == heightL && (heightL == heightM || heightL == heightR)) ||
-	(colResult.height == heightM && heightM == heightR)
+	if(colResult.height == heightL[0] && (heightL[0] == heightM[0] || heightL[0] == heightR[0])) ||
+	(colResult.height == heightM[0] && heightM[0] == heightR[0])
 	{
 		colResult.angle = 90 * mode;
 	}
@@ -175,12 +186,14 @@ function collision_active_sensor(radius_x, radius_y, mode = COLLISION_MODE.FLOOR
 /// @return {Real}
 function _tile_get_height2(xpos, ypos, l = "CollisionMain", flip = false)
 {
-
+	if(!layer_exists(l))
+		return 16;
+		
 	xpos = floor(xpos);
 	ypos = floor(ypos);
 	
 	// Get the tile layer
-	var layer_id = layer_tilemap_get_id(l);
+	var layer_id = _collision_get_tilemap_id(l);
 	
 	var cellX = floor(xpos / 16);
 	var cellY = floor(ypos / 16);
@@ -194,6 +207,8 @@ function _tile_get_height2(xpos, ypos, l = "CollisionMain", flip = false)
 	if(flip)
 		height = -height;
 	
+	if(instance_exists(obj_dev) && height != 0)
+	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 	// Return the correct distance
 	if(height > 0)
 	{
@@ -218,11 +233,14 @@ function _tile_get_height2(xpos, ypos, l = "CollisionMain", flip = false)
 /// @return {Real}
 function _tile_get_height(xpos, ypos, l = "CollisionMain", flip = false)
 {
+	if(!layer_exists(l))
+		return 16;
+		
 	xpos = floor(xpos);
 	ypos = floor(ypos);
 	
 	// Get the tile layer
-	var layer_id = layer_tilemap_get_id(l);
+	var layer_id = _collision_get_tilemap_id(l);
 	
 	// Get cell's position
 	var cellX = floor(xpos / 16);
@@ -244,11 +262,14 @@ function _tile_get_height(xpos, ypos, l = "CollisionMain", flip = false)
 		a = -a;
 	}
 	
+	
 	// Return the correct distance
 	if(height > 0)
 	{
 		if(height != 16)
 		{
+			if(instance_exists(obj_dev))
+			if(obj_dev.show_hitbox && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 			return 15 - (height + (ypos & 15));	
 		}
 		else
@@ -273,11 +294,14 @@ function _tile_get_height(xpos, ypos, l = "CollisionMain", flip = false)
 /// @return {Real}
 function _tile_get_width2(xpos, ypos, l = "CollisionMain", flip = false)
 {
+	if(!layer_exists(l))
+		return 16;
+		
 	xpos = floor(xpos);
 	ypos = floor(ypos);
 	
 	// Get the tile layer
-	var layer_id = layer_tilemap_get_id(l);
+	var layer_id = _collision_get_tilemap_id(l);
 	
 	// Get cell's position
 	var cellX = floor(xpos / 16);
@@ -295,6 +319,8 @@ function _tile_get_width2(xpos, ypos, l = "CollisionMain", flip = false)
 	if(flip)
 		height = -height;
 
+	if(instance_exists(obj_dev) && height != 0)
+	if(obj_dev.show_hitbox && instance_exists(obj_dev) && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 	// Return the correct distance
 	if(height > 0)
 	{
@@ -319,11 +345,14 @@ function _tile_get_width2(xpos, ypos, l = "CollisionMain", flip = false)
 /// @return {Real}
 function _tile_get_width(xpos, ypos, l = "CollisionMain", flip = false)
 {
+	if(!layer_exists(l))
+		return 16;
+		
 	xpos = floor(xpos);
 	ypos = floor(ypos);
 	
 	// Get the tile layer
-	var layer_id = layer_tilemap_get_id(l);
+	var layer_id = _collision_get_tilemap_id(l);
 	
 	// Get cell's position
 	var cellX = floor(xpos / 16);
@@ -350,6 +379,8 @@ function _tile_get_width(xpos, ypos, l = "CollisionMain", flip = false)
 	{
 		if(height != 16)
 		{
+			if(instance_exists(obj_dev))
+			if(obj_dev.show_hitbox && global.debug_collision) array_push(obj_dev.tiles_detected,[cellX,cellY,l,layer_id])
 			return 15 - (height + (xpos & 15));	
 		}
 		else
@@ -363,6 +394,58 @@ function _tile_get_width(xpos, ypos, l = "CollisionMain", flip = false)
 	}
 	
 	return _tile_get_width2(xpos + a, ypos, l, flip) + 16;
+}
+
+function _collision_get_tilemap_id(l)
+{
+    static _cache_room = -1;
+    static _cache = {};
+    
+    if(_cache_room != room)
+    {
+        _cache_room = room;
+        _cache = {};
+    }
+    
+    if(variable_struct_exists(_cache, l))
+        return _cache[$ l];
+    
+    var _layer_id = layer_tilemap_get_id(l);
+    _cache[$ l] = _layer_id;
+    
+    return _layer_id;
+}
+
+/// @self
+/// @description Filters global.col_tile down to the layers a plane reads from, cached per plane and semi solid combination
+/// @param {Real} plane The plane that collision gets read from
+/// @param {Bool} semi_solid Should semi solid tiles be read as well
+/// @returns {Array}
+function _collision_layer_list(plane, semi_solid)
+{
+    static _cache = {};
+    
+    var _key = string(plane) + (semi_solid ? "S" : "N");
+    if(variable_struct_exists(_cache, _key)) return _cache[$ _key];
+    
+    var _list = [];
+    var _layers = global.col_tile;
+    var _layer_count = array_length(_layers);
+    
+    for(var i = 0; i < _layer_count; i++)
+    {
+        var l = _layers[i];
+        
+        if(!semi_solid && l == "CollisionSemi") continue;
+        if(plane != PLANE.A && l == "CollisionA") continue;
+        if(plane != PLANE.B && l == "CollisionB") continue;
+        
+        array_push(_list, l);
+    }
+    
+    _cache[$ _key] = _list;
+    
+    return _list;
 }
 
 // ==========================================================================================
