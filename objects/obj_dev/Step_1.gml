@@ -68,7 +68,6 @@
 				animator_reset(animator);
 
 			}
-			with(obj_bss_controller) bss_setup_character();
 		}
 		
 		// Slow the game down
