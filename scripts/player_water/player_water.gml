@@ -33,7 +33,8 @@ function player_water()
 	
 }
 
-function _player_water_check(water, is_pool){
+function _player_water_check(water, is_pool)
+{
 	// Constants 
 	var waterY = (is_pool)? water.pos_y : water.y;
 	var waterRange = 8;
